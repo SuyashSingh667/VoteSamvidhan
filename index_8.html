@@ -1,0 +1,2319 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>HORN OK VOTE - STAMPED ON THE BLOCKCHAIN</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Anybody:wght@800;900&amp;family=Space+Mono:wght@400;700&amp;family=Work+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-primary": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#2e1500",
+                        "on-primary-container": "#693800",
+                        "tertiary-fixed": "#ffd9e4",
+                        "primary-container": "#ff9933",
+                        "error": "#ba1a1a",
+                        "on-surface-variant": "#554336",
+                        "secondary-container": "#8dfa9e",
+                        "inverse-on-surface": "#ffefd3",
+                        "secondary-fixed-dim": "#71dd85",
+                        "on-tertiary-container": "#88004d",
+                        "on-primary-fixed-variant": "#6d3a00",
+                        "surface-tint": "#8f4e00",
+                        "outline-variant": "#dbc2b0",
+                        "secondary-fixed": "#8dfa9e",
+                        "surface": "#fff8f2",
+                        "on-background": "#251a02",
+                        "on-secondary-container": "#007431",
+                        "background": "#fff8f2",
+                        "surface-variant": "#f6e0b7",
+                        "tertiary-container": "#ff8eba",
+                        "surface-container-high": "#fce6bc",
+                        "on-secondary-fixed": "#002109",
+                        "surface-container-lowest": "#ffffff",
+                        "primary": "#8f4e00",
+                        "on-tertiary-fixed": "#3e0020",
+                        "surface-container-low": "#fff2de",
+                        "surface-container": "#ffecc9",
+                        "tertiary-fixed-dim": "#ffb0cc",
+                        "on-surface": "#251a02",
+                        "secondary": "#006e2e",
+                        "outline": "#887364",
+                        "inverse-primary": "#ffb77a",
+                        "on-secondary-fixed-variant": "#005321",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#8d0050",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#ffdcc2",
+                        "surface-container-highest": "#f6e0b7",
+                        "on-error-container": "#93000a",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#b8006b",
+                        "primary-fixed-dim": "#ffb77a",
+                        "inverse-surface": "#3b2f12",
+                        "surface-dim": "#edd8af",
+                        "surface-bright": "#fff8f2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "48px",
+                        "unit": "4px",
+                        "stack-overlap": "-12px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Space Mono"],
+                        "body-md": ["Work Sans"],
+                        "body-lg": ["Work Sans"],
+                        "headline-lg-mobile": ["Anybody"],
+                        "headline-md": ["Anybody"],
+                        "display-stencil": ["Anybody"],
+                        "headline-lg": ["Anybody"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "500"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "1.1", "fontWeight": "900"}],
+                        "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "800"}],
+                        "display-stencil": ["64px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "900"}],
+                        "headline-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "900"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .halftone-overlay {
+            background-image: radial-gradient(circle, #000000 1px, transparent 1px);
+            background-size: 4px 4px;
+            opacity: 0.1;
+            pointer-events: none;
+        }
+        
+        .block-shadow-primary {
+            box-shadow: 4px 4px 0px 0px #8f4e00;
+        }
+        
+        .block-shadow-on-surface {
+            box-shadow: 4px 4px 0px 0px #251a02;
+        }
+
+        .block-shadow-tertiary {
+            box-shadow: 4px 4px 0px 0px #b8006b;
+        }
+
+        .torn-edge {
+            clip-path: polygon(0 2%, 5% 0, 12% 3%, 18% 1%, 25% 4%, 35% 0, 45% 2%, 55% 1%, 65% 5%, 75% 2%, 85% 4%, 92% 1%, 100% 3%, 100% 98%, 92% 100%, 85% 97%, 75% 99%, 65% 96%, 55% 98%, 45% 95%, 35% 99%, 25% 96%, 18% 98%, 12% 95%, 5% 99%, 0 97%);
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        .animate-marquee {
+            animation: marquee 30s linear infinite;
+        }
+
+        .texture-grain {
+            filter: url(#noiseFilter);
+        }
+
+        .spray-drip::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 20%;
+            width: 4px;
+            height: 40px;
+            background: currentColor;
+            border-radius: 0 0 100px 100px;
+            filter: blur(1px);
+        }
+
+        /* 3D Lanyard CSS Card Styles */
+        .css-3d-card-wrapper {
+            perspective: 1200px;
+            cursor: pointer;
+            width: 300px;
+            height: 450px;
+            transition: transform 0.1s ease;
+        }
+        
+        .css-3d-card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            border: 4px solid #251a02;
+            box-shadow: 8px 8px 0px 0px #251a02;
+        }
+        
+        .css-3d-card.flipped {
+            transform: rotateY(180deg);
+        }
+        
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            background-color: #fff8f2;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        
+        .card-face-back {
+            transform: rotateY(180deg);
+        }
+
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* ── 3D Mural Tilt ── */
+        .perspective-container {
+            perspective: 1400px;
+        }
+        .tilt-card {
+            transform-style: preserve-3d;
+            transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+            will-change: transform;
+        }
+        .tilt-card .tilt-layer {
+            transform: translateZ(30px);
+        }
+
+        /* ── Mini Auto That Follows Scroll ── */
+        #mini-auto-track {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 88px;
+            pointer-events: none;
+            z-index: 45;
+        }
+        #mini-auto-road {
+            position: absolute;
+            bottom: 6px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-image: repeating-linear-gradient(to right, #251a02 0, #251a02 18px, transparent 18px, transparent 34px);
+            opacity: 0.35;
+        }
+        #mini-auto {
+            position: absolute;
+            bottom: 6px;
+            left: 8px;
+            width: 130px;
+            filter: drop-shadow(2px 5px 0px rgba(37,26,2,0.35));
+        }
+        #mini-auto-svg {
+            animation: auto-bob 0.35s ease-in-out infinite;
+            transform-origin: center bottom;
+        }
+        #mini-auto.facing-left #mini-auto-svg {
+            transform: scaleX(-1);
+        }
+        @keyframes auto-bob {
+            0%, 100% { transform: translateY(0) rotate(-1deg); }
+            50% { transform: translateY(-2.5px) rotate(1deg); }
+        }
+        .auto-wheel {
+            transform-origin: center;
+        }
+        #mini-auto-puff {
+            opacity: 0;
+        }
+        #mini-auto.puffing #mini-auto-puff {
+            animation: puff-out 0.6s ease-out;
+        }
+        @keyframes puff-out {
+            0% { opacity: 0.5; transform: translate(0,0) scale(0.4); }
+            100% { opacity: 0; transform: translate(-10px,-8px) scale(1.1); }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+    <!-- SVG Noise Filter -->
+    <svg class="hidden">
+        <filter id="noiseFilter">
+            <feturbulence basefrequency="0.65" numoctaves="3" stitchtiles="stitch" type="fractalNoise"></feturbulence>
+        </filter>
+    </svg>
+    <!-- Global Grain Overlay -->
+    <div class="fixed inset-0 opacity-[0.03] pointer-events-none texture-grain z-50"></div>
+
+    <!-- Top Navigation -->
+    <nav class="sticky top-0 z-40 bg-background/80 backdrop-blur-sm border-b-4 border-on-surface px-margin-desktop py-4 flex justify-between items-center w-full shadow-[4px_4px_0px_0px_rgba(143,78,0,1)]">
+        <div class="flex items-center gap-4">
+            <span class="text-headline-md font-display-stencil uppercase tracking-tighter text-primary cursor-pointer" onclick="switchTab('proposals')">VoteSamvidhan</span>
+
+
+            </span>
+        </div>
+        <!-- Desktop Tabs -->
+        <div class="hidden md:flex gap-8 items-center">
+            <a id="nav-proposals" class="font-medium font-label-caps hover:text-primary transition-colors text-primary border-b-2 border-primary pb-1" href="javascript:void(0)" onclick="switchTab('proposals')">Proposals</a>
+            <a id="nav-ledger" class="text-on-surface-variant font-medium font-label-caps hover:text-primary transition-colors" href="javascript:void(0)" onclick="switchTab('ledger')">The Ledger</a>
+            <a id="nav-archives" class="text-on-surface-variant font-medium font-label-caps hover:text-primary transition-colors" href="javascript:void(0)" onclick="switchTab('archives')">Archives</a>
+            <a id="nav-community" class="text-on-surface-variant font-medium font-label-caps hover:text-primary transition-colors" href="javascript:void(0)" onclick="switchTab('community')">Community</a>
+        </div>
+        <div class="flex items-center gap-gutter">
+            <div id="auth-nav-container" class="flex items-center gap-3">
+                <button id="auth-btn" class="bg-primary text-on-primary font-label-caps uppercase px-6 py-2 border-2 border-on-surface block-shadow-on-surface active:translate-y-0.5 active:shadow-none transition-all" onclick="openAuthModal()">
+                    Connect Wallet
+                </button>
+            </div>
+            <span class="material-symbols-outlined text-primary cursor-pointer md:hidden" onclick="toggleMobileMenu()">menu</span>
+        </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-on-surface/80 backdrop-blur-sm z-50 hidden transition-all flex justify-end">
+        <div class="w-64 bg-surface border-l-4 border-on-surface h-full p-6 flex flex-col space-y-6 block-shadow-on-surface">
+            <div class="flex justify-between items-center border-b-2 border-on-surface pb-3">
+                <span class="font-display-stencil text-primary text-lg">MENU</span>
+                <span class="material-symbols-outlined cursor-pointer text-primary" onclick="toggleMobileMenu()">close</span>
+            </div>
+            <div class="flex flex-col space-y-4 font-label-caps text-base">
+                <a class="hover:text-primary py-2 border-b border-on-surface/10" href="javascript:void(0)" onclick="switchTab('proposals'); toggleMobileMenu()">Proposals</a>
+                <a class="hover:text-primary py-2 border-b border-on-surface/10" href="javascript:void(0)" onclick="switchTab('ledger'); toggleMobileMenu()">The Ledger</a>
+                <a class="hover:text-primary py-2 border-b border-on-surface/10" href="javascript:void(0)" onclick="switchTab('archives'); toggleMobileMenu()">Archives</a>
+                <a class="hover:text-primary py-2 border-b border-on-surface/10" href="javascript:void(0)" onclick="switchTab('community'); toggleMobileMenu()">Community</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content Panels -->
+    <main class="relative min-h-screen">
+        
+        <!-- PROPOSALS TAB (Default Dashboard) -->
+        <div id="tab-proposals" class="tab-panel">
+            <!-- Hero Section -->
+            <section class="relative pt-16 pb-24 px-margin-desktop overflow-hidden border-b-4 border-on-surface bg-surface-variant/20">
+                <div class="absolute inset-0 halftone-overlay"></div>
+                <div class="relative z-10 max-w-7xl mx-auto flex flex-col items-center text-center">
+                    <div class="relative mb-14">
+                        <h1 class="font-display-stencil text-primary text-[100px] md:text-[180px] leading-none uppercase select-none tracking-tight">
+                            VOTE <span class="relative inline-block spray-drip">NOW</span>
+                        </h1>
+                        <div class="absolute -top-12 -right-8 rotate-12 bg-tertiary text-on-tertiary px-6 py-2 border-4 border-on-surface block-shadow-on-surface font-label-caps text-headline-md">
+                            LIVE!
+                        </div>
+                    </div>
+                    <!-- Central Mural Frame (bigger, stacked 3D depth, tilts on mouse move) -->
+                    <div id="mural-tilt-wrapper" class="perspective-container w-full max-w-6xl relative pb-6 pr-6">
+                        <!-- Stacked depth layers behind the mural for a thick, extruded look -->
+                        <div class="absolute inset-0 translate-x-6 translate-y-6 bg-on-surface border-[8px] border-on-surface"></div>
+                        <div class="absolute inset-0 translate-x-3 translate-y-3 bg-primary border-[8px] border-on-surface"></div>
+                        <div id="mural-tilt-card" class="tilt-card relative aspect-video bg-on-surface border-[8px] border-on-surface shadow-[14px_14px_0px_0px_rgba(37,26,2,1)] overflow-hidden">
+                            <img class="w-full h-full object-cover mix-blend-screen opacity-90" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTAeRqy6bEl0Xn2xD1Oxr9gIl4MXZPV033xcTFCSvLlxGgCqPcvuf8WSDtRMPklEdwQSv14QdcQcdxYuymoYCGI0F1sWf1oNXjekUNTuuurYq_D_RxFd9EVyfmPEVTfu2siVVJJamebmN-yEQgrbLkN18kz9f3QKYf3O42zDtzyADgQZowtT6XpzNNzVo4ewfkR4pGimn2Y9qIAIv9ld-qzMiz2meqCs367f2mv6DN-82V1Q6954wtXw" alt="Brutalist truck art mural"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-on-surface via-transparent to-transparent"></div>
+                            <div class="tilt-layer absolute bottom-8 left-8 text-left">
+                                <p class="font-label-caps text-surface uppercase text-headline-lg">Consensus on the Highway</p>
+                                <p class="font-body-lg text-surface-variant max-w-lg">The collective voice of the street, captured forever on the decentralized ledger.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Live Ledger Marquee -->
+            <section class="bg-on-surface py-6 overflow-hidden border-b-4 border-on-surface">
+                <div class="flex whitespace-nowrap animate-marquee" id="marquee-container">
+                    <!-- Loaded dynamically in initMarquee() -->
+                </div>
+            </section>
+
+            <!-- Voting Paths -->
+            <section class="px-margin-desktop py-24 bg-surface flex flex-col items-center">
+                <!-- Voting Booth Landing (Single Card, Visible by default) -->
+                <div id="voting-booth-landing" class="w-full max-w-[550px] relative group transition-all duration-300">
+                    <div class="absolute -inset-2 bg-on-surface rotate-1 group-hover:rotate-0 transition-transform"></div>
+                    <div class="relative bg-secondary-container p-10 border-4 border-on-surface flex flex-col items-center text-center">
+                        <span class="material-symbols-outlined text-[80px] text-primary mb-4" style="font-variation-settings: 'FILL' 1;">how_to_vote</span>
+                        <h3 class="font-headline-lg text-2xl text-on-secondary-container mb-2 uppercase">Secure Voting Booth</h3>
+                        <p class="font-body-md text-on-secondary-container mb-8 max-w-sm">Verify your digital identity to access current active election ballots, state cycles, and legislative council ledgers.</p>
+                        <button class="w-full bg-surface text-on-surface border-4 border-on-surface py-4 font-display-stencil text-headline-md uppercase block-shadow-on-surface hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all active:bg-secondary-fixed" onclick="handleEnterBooth()">
+                            ENTER VOTING BOOTH
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Election Ballots Grid (Hidden by default, shown after sign-in) -->
+                <div id="election-ballots-grid" class="hidden w-full max-w-4xl mx-auto grid lg:grid-cols-2 gap-8 transition-all duration-500">
+                    <!-- Lok Sabha Election (Active) -->
+                    <div class="relative group">
+                        <div class="absolute -inset-2 bg-on-surface rotate-1 group-hover:rotate-0 transition-transform"></div>
+                        <div class="relative bg-secondary-container p-8 border-4 border-on-surface flex flex-col h-full">
+                            <span class="font-display-stencil text-[60px] text-on-secondary-container/20 absolute top-2 right-6 select-none">LS</span>
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="bg-primary text-on-primary text-[10px] font-label-caps font-bold px-2 py-0.5 border border-on-surface">ACTIVE</span>
+                            </div>
+                            <h3 class="font-headline-lg text-lg text-on-secondary-container mb-4 leading-tight uppercase">Lok Sabha Election</h3>
+                            <p id="ballot-ls-desc" class="font-body-md text-on-secondary-container mb-8 flex-grow">Direct democratic voting for the Parliamentary Representative of New Delhi-01. Cast your vote securely to seal this block in the national ledger.</p>
+                            <button class="w-full bg-surface text-on-surface border-4 border-on-surface py-4 font-display-stencil text-headline-md uppercase block-shadow-on-surface hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all active:bg-secondary-fixed" onclick="handleCastVote('LS')">
+                                CAST BALLOT
+                            </button>
+                            <div class="mt-6 pt-6 border-t-4 border-dashed border-on-secondary-container/30 flex justify-between items-center">
+                                <div class="flex flex-col">
+                                    <span class="font-label-caps uppercase text-on-secondary-container opacity-60 text-xs">Supporters</span>
+                                    <span class="font-headline-md text-base text-on-secondary-container" id="stats-ls-votes">2,441,002</span>
+                                </div>
+                                <div class="h-10 w-1 bg-on-secondary-container/20"></div>
+                                <div class="flex flex-col text-right">
+                                    <span class="font-label-caps uppercase text-on-secondary-container opacity-60 text-xs">Weight</span>
+                                    <span class="font-headline-md text-base text-on-secondary-container" id="stats-ls-weight">48.5%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vidhan Sabha Election (Inactive) -->
+                    <div class="relative group">
+                        <div class="absolute -inset-2 bg-on-surface/40 -rotate-1 transition-transform"></div>
+                        <div class="relative bg-surface-container-high border-4 border-on-surface/40 flex flex-col h-full opacity-70">
+                            <span class="font-display-stencil text-[60px] text-on-surface-variant/10 absolute top-2 right-6 select-none">VS</span>
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="bg-surface-variant text-on-surface-variant text-[10px] font-label-caps font-bold px-2 py-0.5 border border-on-surface/30">INACTIVE CYCLE</span>
+                            </div>
+                            <h3 class="font-headline-lg text-lg text-on-surface-variant/80 mb-4 leading-tight uppercase">Vidhan Sabha Election</h3>
+                            <p id="ballot-vs-desc" class="font-body-md text-on-surface-variant/60 mb-8 flex-grow">Direct public voting for the State Legislative Assembly of Delhi. The election cycle for this constituency is currently inactive (scheduled for late 2028).</p>
+                            <button class="w-full bg-surface-container text-on-surface-variant/40 border-4 border-on-surface/20 py-4 font-display-stencil text-headline-md uppercase cursor-not-allowed" disabled>
+                                VOTING CLOSED
+                            </button>
+                            <div class="mt-6 pt-6 border-t-4 border-dashed border-on-surface-variant/20 flex justify-between items-center text-on-surface-variant/60">
+                                <div class="flex flex-col">
+                                    <span class="font-label-caps uppercase opacity-60 text-xs">Supporters</span>
+                                    <span class="font-headline-md text-base" id="stats-vs-votes">1,399,820</span>
+                                </div>
+                                <div class="h-10 w-1 bg-on-surface-variant/10"></div>
+                                <div class="flex flex-col text-right">
+                                    <span class="font-label-caps uppercase opacity-60 text-xs">Weight</span>
+                                    <span class="font-headline-md text-base" id="stats-vs-weight">27.8%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Status Check Section -->
+            <section class="px-margin-desktop py-24 bg-surface-container-highest border-t-4 border-on-surface">
+                <div class="max-w-4xl mx-auto border-4 border-on-surface p-12 bg-background block-shadow-primary relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-primary"></div>
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-gutter">
+                        <div>
+                            <h4 class="font-headline-md text-primary uppercase mb-2">Quorum Status</h4>
+                            <p class="font-body-md text-on-surface-variant">The block is waiting for the final horn to sound.</p>
+                        </div>
+                        <div class="bg-secondary text-on-secondary px-8 py-4 border-4 border-on-surface flex items-center gap-4">
+                            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">verified</span>
+                            <span class="font-label-caps uppercase text-headline-md tracking-tighter">Consensus Reached</span>
+                        </div>
+                    </div>
+                    <div class="space-y-12">
+                        <div>
+                            <div class="flex justify-between font-label-caps uppercase mb-4 text-on-surface">
+                                <span>Total Votes Logged</span>
+                                <span id="stats-quorum-text">3,840,822 / 5,000,000</span>
+                            </div>
+                            <div class="h-12 w-full bg-surface-variant border-4 border-on-surface relative">
+                                <div class="h-full bg-primary-container border-r-4 border-on-surface transition-all duration-500" id="stats-quorum-bar" style="width: 76.8%"></div>
+                                <div class="absolute inset-0 halftone-overlay opacity-20"></div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter text-center">
+                            <div class="p-4 bg-surface-container border-2 border-dashed border-outline">
+                                <span class="block font-label-caps text-on-surface-variant uppercase text-xs mb-2">Block Height</span>
+                                <span class="block font-headline-md text-on-surface" id="stats-block-height">18,442,109</span>
+                            </div>
+                            <div class="p-4 bg-surface-container border-2 border-dashed border-outline">
+                                <span class="block font-label-caps text-on-surface-variant uppercase text-xs mb-2">Average Gas</span>
+                                <span class="block font-headline-md text-on-surface">24 Gwei</span>
+                            </div>
+                            <div class="p-4 bg-surface-container border-2 border-dashed border-outline">
+                                <span class="block font-label-caps text-on-surface-variant uppercase text-xs mb-2">Active Stakers</span>
+                                <span class="block font-headline-md text-on-surface">14.2K</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- THE LEDGER TAB (Blockchain Explorer & Auditor) -->
+        <div id="tab-ledger" class="tab-panel hidden">
+            <!-- Title -->
+            <section class="relative pt-12 pb-16 px-margin-desktop bg-surface-variant/20 border-b-4 border-on-surface">
+                <div class="absolute inset-0 halftone-overlay"></div>
+                <div class="relative z-10 max-w-6xl mx-auto">
+                    <span class="font-label-caps text-xs text-primary bg-primary-fixed px-2 py-0.5 border border-on-surface">PUBLIC BLOCKCHAIN LEDGER</span>
+                    <h1 class="font-display-stencil text-primary text-5xl md:text-7xl leading-none uppercase mt-4 select-none tracking-tight">BLOCKCHAIN EXPLORER</h1>
+                    <p class="font-body-md text-on-surface-variant/80 mt-2 max-w-2xl">
+                        Every vote cast is bundled into a cryptographic block. Simulating a tamper breaks the cryptographic hash validation, instantly alerting auditors.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Explorer Body -->
+            <section class="px-margin-desktop py-12 bg-surface">
+                <div class="max-w-6xl mx-auto space-y-8">
+                    <!-- 4 Live KPI Stat Cards -->
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div class="bg-surface border-4 border-on-surface p-5 shadow-[4px_4px_0px_0px_rgba(37,26,2,1)] relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-full h-1 bg-primary"></div>
+                            <div class="font-label-caps text-[10px] text-on-surface-variant uppercase mb-1">Total Blocks</div>
+                            <div class="text-3xl font-black font-mono text-primary leading-none" id="ledger-kpi-blocks">—</div>
+                            <div class="text-[10px] text-on-surface-variant/70 font-label-caps mt-2">in blockchain</div>
+                        </div>
+                        <div class="bg-surface border-4 border-on-surface p-5 shadow-[4px_4px_0px_0px_rgba(37,26,2,1)] relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-full h-1 bg-secondary"></div>
+                            <div class="font-label-caps text-[10px] text-on-surface-variant uppercase mb-1">Votes Tallied</div>
+                            <div class="text-3xl font-black font-mono text-primary leading-none" id="ledger-kpi-votes">—</div>
+                            <div class="text-[10px] text-on-surface-variant/70 font-label-caps mt-2">on ledger</div>
+                        </div>
+                        <div class="bg-surface border-4 border-on-surface p-5 shadow-[4px_4px_0px_0px_rgba(37,26,2,1)] relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-full h-1" id="ledger-kpi-integrity-bar" style="background:#4caf50"></div>
+                            <div class="font-label-caps text-[10px] text-on-surface-variant uppercase mb-1">Ledger Integrity</div>
+                            <div class="text-2xl font-black font-mono leading-none" id="ledger-kpi-integrity" style="color:#4caf50">SECURE</div>
+                            <div class="text-[10px] text-on-surface-variant/70 font-label-caps mt-2">hash validation</div>
+                        </div>
+                        <div class="bg-surface border-4 border-on-surface p-5 shadow-[4px_4px_0px_0px_rgba(37,26,2,1)] relative overflow-hidden">
+                            <div class="absolute top-0 left-0 w-full h-1 bg-tertiary"></div>
+                            <div class="font-label-caps text-[10px] text-on-surface-variant uppercase mb-1">Voter Turnout</div>
+                            <div class="text-3xl font-black font-mono text-primary leading-none" id="ledger-kpi-turnout">—</div>
+                            <div class="text-[10px] text-on-surface-variant/70 font-label-caps mt-2">of 12.4M electorate</div>
+                        </div>
+                    </div>
+
+                    <!-- Audit controls -->
+                    <div class="flex gap-4 flex-wrap">
+                        <button class="bg-surface text-on-surface border-2 border-on-surface px-4 py-2 font-label-caps text-xs font-bold shadow-[3px_3px_0px_0px_rgba(37,26,2,1)] hover:translate-x-[0.5px] hover:translate-y-[0.5px] hover:shadow-[1.5px_1.5px_0px_0px_rgba(37,26,2,1)] active:scale-95 transition-all" onclick="validateLedger()">✓ VALIDATE LEDGER</button>
+                        <button class="bg-error-container text-on-error-container border-2 border-on-surface px-4 py-2 font-label-caps text-xs font-bold shadow-[3px_3px_0px_0px_rgba(37,26,2,1)] hover:translate-x-[0.5px] hover:translate-y-[0.5px] hover:shadow-[1.5px_1.5px_0px_0px_rgba(37,26,2,1)] active:scale-95 transition-all" onclick="simulateTamper()">⚠ SIMULATE TAMPER</button>
+                        <button id="undo-tamper-btn" class="hidden bg-secondary-container text-on-secondary-container border-2 border-on-surface px-4 py-2 font-label-caps text-xs font-bold shadow-[3px_3px_0px_0px_rgba(37,26,2,1)] hover:translate-x-[0.5px] hover:translate-y-[0.5px] hover:shadow-[1.5px_1.5px_0px_0px_rgba(37,26,2,1)] active:scale-95 transition-all" onclick="undoTamper()">↺ UNDO TAMPER</button>
+                        <button class="bg-surface text-on-surface border-2 border-on-surface px-4 py-2 font-label-caps text-xs font-bold shadow-[3px_3px_0px_0px_rgba(37,26,2,1)] hover:translate-x-[0.5px] hover:translate-y-[0.5px] hover:shadow-[1.5px_1.5px_0px_0px_rgba(37,26,2,1)] active:scale-95 transition-all" onclick="exportLedgerJSON()">⬇ EXPORT LEDGER JSON</button>
+                    </div>
+
+                    <!-- Audit Banner -->
+                    <div id="audit-banner" class="hidden p-4 border-4 border-on-surface text-sm font-label-caps uppercase font-bold shadow-[3px_3px_0px_0px_rgba(37,26,2,1)]">
+                        <!-- Filled dynamically -->
+                    </div>
+
+                    <!-- Verify My Vote Search Box -->
+                    <div class="bg-surface border-4 border-on-surface p-6 block-shadow-on-surface">
+                        <h3 class="font-label-caps text-xs text-on-surface-variant border-b-2 border-on-surface pb-1 mb-4 uppercase">VERIFY MY BALLOT</h3>
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <input type="text" id="verify-receipt-input" placeholder="Paste your 64-character receipt hash..." class="flex-1 bg-surface-container-low border-2 border-on-surface px-4 py-3 font-mono text-xs text-on-surface outline-none focus:bg-surface shadow-[2px_2px_0px_0px_rgba(37,26,2,1)]">
+                            <button class="bg-primary text-on-primary border-2 border-on-surface px-6 py-3 font-label-caps text-xs font-bold shadow-[3px_3px_0px_0px_rgba(37,26,2,1)] hover:translate-x-[0.5px] hover:translate-y-[0.5px] hover:shadow-[1.5px_1.5px_0px_0px_rgba(37,26,2,1)] active:scale-95 transition-all" onclick="verifyBallotHash()">🔍 VERIFY ON BLOCKCHAIN</button>
+                        </div>
+                        <div id="verify-results" class="mt-4 hidden"></div>
+                    </div>
+
+                    <!-- Block Chain List Visualizer -->
+                    <div class="space-y-2">
+                        <h3 class="font-label-caps text-xs text-on-surface-variant uppercase">BLOCKCHAIN STREAM</h3>
+                        <div id="blockchain-visual-chain" class="flex gap-4 overflow-x-auto py-4 px-2 bg-surface-container-low border-4 border-on-surface min-h-[140px] items-center hide-scroll">
+                            <!-- Populated dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Block Detail Panel -->
+                    <div id="block-detail-panel" class="bg-surface border-4 border-on-surface p-8 shadow-[6px_6px_0px_0px_rgba(37,26,2,1)] grid md:grid-cols-2 gap-8 relative">
+                        <div class="absolute top-0 left-0 w-full h-2 bg-primary"></div>
+                        <!-- Populated dynamically on block select -->
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ARCHIVES TAB (How It Works) -->
+        <div id="tab-archives" class="tab-panel hidden">
+            <!-- Title -->
+            <section class="relative pt-12 pb-16 px-margin-desktop bg-surface-variant/20 border-b-4 border-on-surface">
+                <div class="absolute inset-0 halftone-overlay"></div>
+                <div class="relative z-10 max-w-6xl mx-auto">
+                    <span class="font-label-caps text-xs text-primary bg-primary-fixed px-2 py-0.5 border border-on-surface">TECHNICAL SPECIFICATIONS</span>
+                    <h1 class="font-display-stencil text-primary text-5xl md:text-7xl leading-none uppercase mt-4 select-none tracking-tight">HOW VOTECHAIN WORKS</h1>
+                    <p class="font-body-md text-on-surface-variant/80 mt-2 max-w-2xl">
+                        Step-by-step breakdown — from voter registration to cryptographic validation.
+                    </p>
+                </div>
+            </section>
+
+            <!-- How It Works Content -->
+            <section class="px-margin-desktop py-12 bg-surface">
+                <div class="max-w-4xl mx-auto space-y-12">
+                    <div class="bg-surface border-4 border-on-surface p-8 block-shadow-on-surface space-y-6">
+                        <h3 class="font-label-caps text-xs text-on-surface-variant border-b-2 border-on-surface pb-1 uppercase">Cryptographic Lifecycle of a Vote</h3>
+                        <div class="space-y-6">
+                            <!-- Timeline steps -->
+                            <div class="flex gap-4">
+                                <div class="flex flex-col items-center flex-shrink-0">
+                                    <div class="w-8 h-8 border-2 border-on-surface bg-primary-container text-on-primary-container flex items-center justify-center font-bold font-mono text-sm">1</div>
+                                    <div class="w-0.5 bg-on-surface border border-dashed border-on-surface/30 min-h-[40px] flex-grow my-1"></div>
+                                </div>
+                                <div class="space-y-1">
+                                    <div class="text-xs font-bold text-on-surface uppercase">Voter Authentication</div>
+                                    <p class="text-xs text-on-surface-variant leading-relaxed">Voter ID + Aadhaar last 4 digits are verified against the electoral roll. A one-time session token is issued — the identity is then discarded and never linked to the vote.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="flex flex-col items-center flex-shrink-0">
+                                    <div class="w-8 h-8 border-2 border-on-surface bg-primary-container text-on-primary-container flex items-center justify-center font-bold font-mono text-sm">2</div>
+                                    <div class="w-0.5 bg-on-surface border border-dashed border-on-surface/30 min-h-[40px] flex-grow my-1"></div>
+                                </div>
+                                <div class="space-y-1">
+                                    <div class="text-xs font-bold text-on-surface uppercase">Zero-Knowledge Vote Hashing</div>
+                                    <p class="text-xs text-on-surface-variant leading-relaxed">The system computes SHA-256(candidateID + voterToken + salt + timestamp). The salt is unique per vote and discarded immediately. The result is your 256-bit receipt. The candidate is mathematically embedded but impossible to extract without the salt.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="flex flex-col items-center flex-shrink-0">
+                                    <div class="w-8 h-8 border-2 border-on-surface bg-primary-container text-on-primary-container flex items-center justify-center font-bold font-mono text-sm">3</div>
+                                    <div class="w-0.5 bg-on-surface border border-dashed border-on-surface/30 min-h-[40px] flex-grow my-1"></div>
+                                </div>
+                                <div class="space-y-1">
+                                    <div class="text-xs font-bold text-on-surface uppercase">VVPAT Confirmation</div>
+                                    <p class="text-xs text-on-surface-variant leading-relaxed">Your candidate's selection appears for 3 seconds on the VVPAT screen before the vote is sealed — exactly as in India's current EVM system, with an added cryptographic layer.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="flex flex-col items-center flex-shrink-0">
+                                    <div class="w-8 h-8 border-2 border-on-surface bg-primary-container text-on-primary-container flex items-center justify-center font-bold font-mono text-sm">4</div>
+                                    <div class="w-0.5 bg-on-surface border border-dashed border-on-surface/30 min-h-[40px] flex-grow my-1"></div>
+                                </div>
+                                <div class="space-y-1">
+                                    <div class="text-xs font-bold text-on-surface uppercase">Blockchain Recording</div>
+                                    <p class="text-xs text-on-surface-variant leading-relaxed">The vote hash is added to a new block containing: the previous block's hash (chain link), Merkle root of all votes in the block, timestamp, constituency ID, and the block's own hash. Every distributed node validates this block.</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4">
+                                <div class="flex flex-col items-center flex-shrink-0">
+                                    <div class="w-8 h-8 border-2 border-on-surface bg-primary-container text-on-primary-container flex items-center justify-center font-bold font-mono text-sm">5</div>
+                                </div>
+                                <div class="space-y-1">
+                                    <div class="text-xs font-bold text-on-surface uppercase">Public Verification</div>
+                                    <p class="text-xs text-on-surface-variant leading-relaxed">Any citizen can paste their receipt code to confirm their vote exists. Any citizen can re-derive the election tally from the public chain. No trust in any central authority is required at any step.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Comparison Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="bg-surface border-4 border-on-surface p-6 block-shadow-on-surface space-y-3 border-l-red-600 border-l-[12px]">
+                            <div class="font-label-caps text-xs text-error font-bold uppercase mb-2">🏛 Current EVM System</div>
+                            <div class="space-y-2 text-xs text-on-surface-variant leading-normal">
+                                <div class="flex gap-2"><span class="text-error font-bold">✗</span><span>Votes stored in proprietary format — not publicly auditable</span></div>
+                                <div class="flex gap-2"><span class="text-error font-bold">✗</span><span>No way for a voter to confirm their vote was counted</span></div>
+                                <div class="flex gap-2"><span class="text-error font-bold">✗</span><span>VVPAT slips shown 7 seconds then destroyed</span></div>
+                                <div class="flex gap-2"><span class="text-error font-bold">✗</span><span>Results certified only by Election Commission</span></div>
+                                <div class="flex gap-2"><span class="text-error font-bold">✗</span><span>Chain of custody not cryptographically verifiable</span></div>
+                            </div>
+                        </div>
+                        <div class="bg-surface border-4 border-on-surface p-6 block-shadow-on-surface space-y-3 border-l-green-700 border-l-[12px]">
+                            <div class="font-label-caps text-xs text-secondary font-bold uppercase mb-2">⛓ VoteChain System</div>
+                            <div class="space-y-2 text-xs text-on-surface-variant leading-normal">
+                                <div class="flex gap-2"><span class="text-secondary font-bold">✓</span><span>Every vote on a public, immutable blockchain</span></div>
+                                <div class="flex gap-2"><span class="text-secondary font-bold">✓</span><span>Voter gets cryptographic receipt — provable without revealing choice</span></div>
+                                <div class="flex gap-2"><span class="text-secondary font-bold">✓</span><span>VVPAT + permanent cryptographic record</span></div>
+                                <div class="flex gap-2"><span class="text-secondary font-bold">✓</span><span>Any citizen can independently re-derive the tally</span></div>
+                                <div class="flex gap-2"><span class="text-secondary font-bold">✓</span><span>Tamper attempt immediately breaks chain — visible to all nodes</span></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Case Studies -->
+                    <div class="bg-surface border-4 border-on-surface p-6 block-shadow-on-surface space-y-4">
+                        <h3 class="font-label-caps text-xs text-on-surface-variant border-b-2 border-on-surface pb-1 uppercase">Real-World Precedents</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="bg-surface-container-low border-2 border-on-surface p-4 shadow-[2px_2px_0px_0px_rgba(37,26,2,1)]">
+                                <div class="font-label-caps text-xs text-primary font-bold mb-1">🇪🇪 Estonia</div>
+                                <p class="text-[11px] text-on-surface-variant leading-relaxed">World's first internet voting at scale. Blockchain-backed since 2005. 51% of votes cast online in 2023.</p>
+                            </div>
+                            <div class="bg-surface-container-low border-2 border-on-surface p-4 shadow-[2px_2px_0px_0px_rgba(37,26,2,1)]">
+                                <div class="font-label-caps text-xs text-primary font-bold mb-1">🇸🇱 Sierra Leone</div>
+                                <p class="text-[11px] text-on-surface-variant leading-relaxed">First blockchain-backed election results in Africa (2018), using Agora's permissioned blockchain.</p>
+                            </div>
+                            <div class="bg-surface-container-low border-2 border-on-surface p-4 shadow-[2px_2px_0px_0px_rgba(37,26,2,1)]">
+                                <div class="font-label-caps text-xs text-primary font-bold mb-1">🇺🇸 West Virginia</div>
+                                <p class="text-[11px] text-on-surface-variant leading-relaxed">Blockchain voting for overseas military voters (2018). Demonstrated feasibility for remote verified voting.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- COMMUNITY TAB (Live Results & Simulator) -->
+        <div id="tab-community" class="tab-panel hidden">
+            <!-- Title -->
+            <section class="relative pt-12 pb-16 px-margin-desktop bg-surface-variant/20 border-b-4 border-on-surface">
+                <div class="absolute inset-0 halftone-overlay"></div>
+                <div class="relative z-10 max-w-6xl mx-auto">
+                    <span class="font-label-caps text-xs text-primary bg-primary-fixed px-2 py-0.5 border border-on-surface">LIVE ELECTION TALLY</span>
+                    <h1 class="font-display-stencil text-primary text-5xl md:text-7xl leading-none uppercase mt-4 select-none tracking-tight">RESULTS & ATTACK SIMULATOR</h1>
+                    <p class="font-body-md text-on-surface-variant/80 mt-2 max-w-2xl">
+                        Real-time tally derived dynamically from cryptographic blocks and threat mitigation console.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Results & Simulator Body -->
+            <section class="px-margin-desktop py-12 bg-surface">
+                <div class="max-w-6xl mx-auto space-y-12">
+                    
+                    <!-- Leader Banner -->
+                    <div class="bg-surface border-4 border-on-surface p-6 shadow-[6px_6px_0px_0px_rgba(37,26,2,1)] text-center max-w-md mx-auto relative overflow-hidden">
+                        <div class="absolute inset-0 halftone-bg text-primary/5 opacity-40 pointer-events-none"></div>
+                        <div class="relative z-10 space-y-2">
+                            <div class="font-label-caps text-xs text-primary font-bold uppercase tracking-wider">Current Leader — Lok Sabha 2026</div>
+                            <div class="text-5xl" id="results-winner-symbol">🪷</div>
+                            <div class="text-lg font-bold text-on-surface uppercase tracking-tight" id="results-winner-name">Rajesh Sharma</div>
+                            <div class="text-3xl font-black text-primary font-mono mt-2" id="results-winner-votes">1,200,000 votes</div>
+                            <div class="text-xs font-label-caps text-on-secondary-container mt-1" id="results-winner-percentage">BJP — 49.1% of votes cast</div>
+                        </div>
+                    </div>
+
+                    <!-- Live Tally & KPI Cards -->
+                    <div class="grid md:grid-cols-3 gap-8">
+                        <!-- Tally Card (Spans 2 cols on md) -->
+                        <div class="md:col-span-2 bg-surface border-4 border-on-surface p-6 block-shadow-on-surface space-y-6">
+                            <h3 class="font-label-caps text-xs text-on-surface-variant border-b-2 border-on-surface pb-1 uppercase">Vote Tally — Auditable Records</h3>
+                            
+                            <div class="space-y-3">
+                                <!-- C1: BJP -->
+                                <div class="flex flex-col sm:flex-row sm:items-center gap-4 p-3 bg-surface-container-low border-2 border-on-surface shadow-[2px_2px_0px_0px_rgba(37,26,2,1)]">
+                                    <div class="flex items-center gap-2 min-w-[220px]">
+                                        <span class="text-xl w-8 text-center">🪷</span>
+                                        <div>
+                                            <div class="text-xs font-bold text-on-surface">Rajesh Sharma</div>
+                                            <div class="text-[10px] text-on-surface-variant font-label-caps">BJP — Bharatiya Janata Party</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1 bg-surface border-2 border-on-surface h-7 overflow-hidden relative shadow-[1px_1px_0px_0px_rgba(0,0,0,1)]">
+                                        <div id="results-bar-p1" class="h-full border-r-2 border-on-surface flex items-center pl-3 transition-all duration-500" style="width: 49.1%; background-color: #ff9933"></div>
+                                    </div>
+                                    <div class="flex items-center justify-between sm:justify-end gap-4 min-w-[110px] text-right">
+                                        <span class="text-xs font-mono font-bold text-on-surface" id="results-votes-p1">1,200,000</span>
+                                        <span class="text-[10px] font-label-caps font-bold text-on-surface-variant" id="results-weight-p1">49.1%</span>
+                                    </div>
+                                </div>
+
+                                <!-- C2: INC -->
+                                <div class="flex flex-col sm:flex-row sm:items-center gap-4 p-3 bg-surface-container-low border-2 border-on-surface shadow-[2px_2px_0px_0px_rgba(37,26,2,1)]">
+                                    <div class="flex items-center gap-2 min-w-[220px]">
+                                        <span class="text-xl w-8 text-center">✋</span>
+                                        <div>
+                                            <div class="text-xs font-bold text-on-surface">Sunita Devi</div>
+                                            <div class="text-[10px] text-on-surface-variant font-label-caps">INC — Indian National Congress</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1 bg-surface border-2 border-on-surface h-7 overflow-hidden relative shadow-[1px_1px_0px_0px_rgba(0,0,0,1)]">
+                                        <div id="results-bar-p2" class="h-full border-r-2 border-on-surface flex items-center pl-3 transition-all duration-500" style="width: 30.7%; background-color: #138808"></div>
+                                    </div>
+                                    <div class="flex items-center justify-between sm:justify-end gap-4 min-w-[110px] text-right">
+                                        <span class="text-xs font-mono font-bold text-on-surface" id="results-votes-p2">750,000</span>
+                                        <span class="text-[10px] font-label-caps font-bold text-on-surface-variant" id="results-weight-p2">30.7%</span>
+                                    </div>
+                                </div>
+
+                                <!-- C3: AAP -->
+                                <div class="flex flex-col sm:flex-row sm:items-center gap-4 p-3 bg-surface-container-low border-2 border-on-surface shadow-[2px_2px_0px_0px_rgba(37,26,2,1)]">
+                                    <div class="flex items-center gap-2 min-w-[220px]">
+                                        <span class="text-xl w-8 text-center">🧹</span>
+                                        <div>
+                                            <div class="text-xs font-bold text-on-surface">Arvind Kejriwal Jr.</div>
+                                            <div class="text-[10px] text-on-surface-variant font-label-caps">AAP — Aam Aadmi Party</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1 bg-surface border-2 border-on-surface h-7 overflow-hidden relative shadow-[1px_1px_0px_0px_rgba(0,0,0,1)]">
+                                        <div id="results-bar-p3" class="h-full border-r-2 border-on-surface flex items-center pl-3 transition-all duration-500" style="width: 16.4%; background-color: #006e2e"></div>
+                                    </div>
+                                    <div class="flex items-center justify-between sm:justify-end gap-4 min-w-[110px] text-right">
+                                        <span class="text-xs font-mono font-bold text-on-surface" id="results-votes-p3">400,000</span>
+                                        <span class="text-[10px] font-label-caps font-bold text-on-surface-variant" id="results-weight-p3">16.4%</span>
+                                    </div>
+                                </div>
+
+                                <!-- C4: IND -->
+                                <div class="flex flex-col sm:flex-row sm:items-center gap-4 p-3 bg-surface-container-low border-2 border-on-surface shadow-[2px_2px_0px_0px_rgba(37,26,2,1)]">
+                                    <div class="flex items-center gap-2 min-w-[220px]">
+                                        <span class="text-xl w-8 text-center">🪁</span>
+                                        <div>
+                                            <div class="text-xs font-bold text-on-surface">Independent Candidate</div>
+                                            <div class="text-[10px] text-on-surface-variant font-label-caps">IND — Independent (Kite)</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1 bg-surface border-2 border-on-surface h-7 overflow-hidden relative shadow-[1px_1px_0px_0px_rgba(0,0,0,1)]">
+                                        <div id="results-bar-p4" class="h-full border-r-2 border-on-surface flex items-center pl-3 transition-all duration-500" style="width: 3.7%; background-color: #b8006b"></div>
+                                    </div>
+                                    <div class="flex items-center justify-between sm:justify-end gap-4 min-w-[110px] text-right">
+                                        <span class="text-xs font-mono font-bold text-on-surface" id="results-votes-p4">91,002</span>
+                                        <span class="text-[10px] font-label-caps font-bold text-on-surface-variant" id="results-weight-p4">3.7%</span>
+                                    </div>
+                                </div>
+
+                                <!-- VS: Vidhan Sabha -->
+                                <div class="flex flex-col sm:flex-row sm:items-center gap-4 p-3 bg-surface-container-low border-2 border-on-surface/40 opacity-60 shadow-[2px_2px_0px_0px_rgba(37,26,2,0.3)]">
+                                    <div class="flex items-center gap-2 min-w-[220px]">
+                                        <span class="text-xl w-8 text-center font-black">VS</span>
+                                        <div>
+                                            <div class="text-xs font-bold text-on-surface">Vidhan Sabha Election</div>
+                                            <div class="text-[10px] text-on-surface-variant font-label-caps">State Assembly — INACTIVE CYCLE</div>
+                                        </div>
+                                    </div>
+                                    <div class="flex-1 bg-surface border-2 border-on-surface h-7 overflow-hidden relative shadow-[1px_1px_0px_0px_rgba(0,0,0,1)]">
+                                        <div id="results-bar-vs" class="h-full border-r-2 border-on-surface flex items-center pl-3 bg-surface-variant transition-all duration-500" style="width: 36.5%"></div>
+                                    </div>
+                                    <div class="flex items-center justify-between sm:justify-end gap-4 min-w-[110px] text-right">
+                                        <span class="text-xs font-mono font-bold text-on-surface" id="results-votes-vs">1,399,820</span>
+                                        <span class="text-[10px] font-label-caps font-bold text-on-surface-variant" id="results-weight-vs">36.5%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- KPI Stats -->
+                        <div class="flex flex-col gap-4 justify-between">
+                            <div class="bg-surface border-4 border-on-surface p-4 shadow-[4px_4px_0px_0px_rgba(37,26,2,1)]">
+                                <div class="font-label-caps text-[9px] text-on-surface-variant uppercase mb-1">Total Votes Tallied</div>
+                                <div class="text-2xl font-black font-mono text-primary leading-none" id="kpi-total-votes">3,840,822</div>
+                                <div class="text-[10px] text-on-surface-variant/80 font-label-caps mt-1">on blockchain ledger</div>
+                            </div>
+                            <div class="bg-surface border-4 border-on-surface p-4 shadow-[4px_4px_0px_0px_rgba(37,26,2,1)]">
+                                <div class="font-label-caps text-[9px] text-on-surface-variant uppercase mb-1">Voter Turnout Rate</div>
+                                <div class="text-2xl font-black font-mono text-primary leading-none" id="kpi-turnout">30.8%</div>
+                                <div class="text-[10px] text-on-surface-variant/80 font-label-caps mt-1">of 12.4M Electorates</div>
+                            </div>
+                            <div class="bg-surface border-4 border-on-surface p-4 shadow-[4px_4px_0px_0px_rgba(37,26,2,1)]">
+                                <div class="font-label-caps text-[9px] text-on-surface-variant uppercase mb-1">Secure Blocks Sealed</div>
+                                <div class="text-2xl font-black font-mono text-primary leading-none" id="kpi-blocks">13</div>
+                                <div class="text-[10px] text-on-surface-variant/80 font-label-caps mt-1">Blocks in stream</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Threat Mitigation / Attack Simulator -->
+                    <div class="bg-surface border-4 border-on-surface p-8 block-shadow-on-surface space-y-6">
+                        <h3 class="font-label-caps text-xs text-on-surface-variant border-b-2 border-on-surface pb-1 uppercase">THREAT MITIGATION WIZARD</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- Attack 1: Stuffing -->
+                            <div class="border-2 border-on-surface p-4 flex flex-col justify-between space-y-3 bg-surface-container-low">
+                                <div>
+                                    <div class="flex justify-between items-center border-b border-on-surface/10 pb-2">
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-xl">🗳</span>
+                                            <h4 class="text-xs font-bold uppercase">Vote Stuffing</h4>
+                                        </div>
+                                        <span class="text-[8px] border border-on-surface bg-error-container text-on-error-container font-label-caps font-bold px-1.5 py-0.5">Critical</span>
+                                    </div>
+                                    <p class="text-[11px] text-on-surface-variant mt-2">Attacker tries to inject 500 fake votes for one candidate, bypassing the authentication step entirely.</p>
+                                </div>
+                                <button class="w-full bg-error-container text-on-error-container border-2 border-on-surface py-2 font-label-caps text-[10px] font-bold shadow-[2px_2px_0px_0px_rgba(37,26,2,1)] hover:translate-x-[0.5px] hover:translate-y-[0.5px] hover:shadow-none transition-all active:scale-98" onclick="runAttackSimulation('stuffing')">▶ SIMULATE ATTACK</button>
+                            </div>
+                            <!-- Attack 2: Alteration -->
+                            <div class="border-2 border-on-surface p-4 flex flex-col justify-between space-y-3 bg-surface-container-low">
+                                <div>
+                                    <div class="flex justify-between items-center border-b border-on-surface/10 pb-2">
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-xl">✏️</span>
+                                            <h4 class="text-xs font-bold uppercase">Vote Alteration</h4>
+                                        </div>
+                                        <span class="text-[8px] border border-on-surface bg-error-container text-on-error-container font-label-caps font-bold px-1.5 py-0.5">Critical</span>
+                                    </div>
+                                    <p class="text-[11px] text-on-surface-variant mt-2">Insider with server access tries to flip 100 votes in Block #2, altering the outcome without detection.</p>
+                                </div>
+                                <button class="w-full bg-error-container text-on-error-container border-2 border-on-surface py-2 font-label-caps text-[10px] font-bold shadow-[2px_2px_0px_0px_rgba(37,26,2,1)] hover:translate-x-[0.5px] hover:translate-y-[0.5px] hover:shadow-none transition-all active:scale-98" onclick="runAttackSimulation('alteration')">▶ SIMULATE ATTACK</button>
+                            </div>
+                            <!-- Attack 3: Double Vote -->
+                            <div class="border-2 border-on-surface p-4 flex flex-col justify-between space-y-3 bg-surface-container-low">
+                                <div>
+                                    <div class="flex justify-between items-center border-b border-on-surface/10 pb-2">
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-xl">👤</span>
+                                            <h4 class="text-xs font-bold uppercase">Double Voting</h4>
+                                        </div>
+                                        <span class="text-[8px] border border-on-surface bg-primary-fixed text-on-primary-fixed font-label-caps font-bold px-1.5 py-0.5">High</span>
+                                    </div>
+                                    <p class="text-[11px] text-on-surface-variant mt-2">Voter attempts to cast a second vote using the same Voter ID and Aadhaar credentials on a different device.</p>
+                                </div>
+                                <button class="w-full bg-error-container text-on-error-container border-2 border-on-surface py-2 font-label-caps text-[10px] font-bold shadow-[2px_2px_0px_0px_rgba(37,26,2,1)] hover:translate-x-[0.5px] hover:translate-y-[0.5px] hover:shadow-none transition-all active:scale-98" onclick="runAttackSimulation('double')">▶ SIMULATE ATTACK</button>
+                            </div>
+                            <!-- Attack 4: 51% Attack -->
+                            <div class="border-2 border-on-surface p-4 flex flex-col justify-between space-y-3 bg-surface-container-low">
+                                <div>
+                                    <div class="flex justify-between items-center border-b border-on-surface/10 pb-2">
+                                        <div class="flex items-center gap-2">
+                                            <span class="text-xl">🔗</span>
+                                            <h4 class="text-xs font-bold uppercase">51% Chain Rewrite</h4>
+                                        </div>
+                                        <span class="text-[8px] border border-on-surface bg-surface-container text-on-surface font-label-caps font-bold px-1.5 py-0.5">Theoretical</span>
+                                    </div>
+                                    <p class="text-[11px] text-on-surface-variant mt-2">Attacker with majority compute power tries to rewrite vote history by mining a longer alternative chain.</p>
+                                </div>
+                                <button class="w-full bg-error-container text-on-error-container border-2 border-on-surface py-2 font-label-caps text-[10px] font-bold shadow-[2px_2px_0px_0px_rgba(37,26,2,1)] hover:translate-x-[0.5px] hover:translate-y-[0.5px] hover:shadow-none transition-all active:scale-98" onclick="runAttackSimulation('rewrite')">▶ SIMULATE ATTACK</button>
+                            </div>
+                        </div>
+
+                        <!-- Retro Terminal Console Output -->
+                        <div class="mt-8 space-y-2">
+                            <span class="font-label-caps text-xs text-on-surface-variant uppercase">SIMULATED TERMINAL LOGS</span>
+                            <div id="terminal-console" class="bg-on-surface text-surface p-4 border-4 border-on-surface font-mono text-xs h-64 overflow-y-auto space-y-1 block-shadow-primary">
+                                <div class="text-surface-variant font-bold">[ SYSTEM ] Threat Mitigation Console initialized. Select an attack above to simulate exploit response.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-highest border-t-4 border-dashed border-on-surface px-margin-desktop py-12 flex flex-col md:flex-row justify-between items-center w-full gap-gutter">
+        <div class="flex flex-col gap-2 items-center md:items-start">
+            <span class="text-headline-md font-display-stencil text-on-surface">HORN OK VOTE</span>
+            <span class="text-body-md font-body-md text-on-surface-variant">© 2026 HORN OK VOTE - STAMPED ON THE BLOCKCHAIN</span>
+        </div>
+        <div class="flex gap-8">
+            <a class="text-on-surface-variant font-label-caps hover:text-primary transition-colors" href="#">Privacy Policy</a>
+            <a class="text-on-surface-variant font-label-caps hover:text-primary transition-colors" href="#">Terms of Service</a>
+            <a class="text-on-surface-variant font-label-caps hover:text-primary transition-colors" href="#">Discord</a>
+            <a class="text-on-surface-variant font-label-caps hover:text-primary transition-colors" href="#">Twitter</a>
+        </div>
+    </footer>
+
+    <!-- MODAL: SECURE BALLOT LOGIN -->
+    <div id="auth-modal" class="fixed inset-0 bg-on-surface/85 backdrop-blur-md z-[2000] hidden items-center justify-center p-4">
+        <div class="w-full max-w-[450px] bg-surface border-4 border-on-surface p-6 shadow-[8px_8px_0px_0px_rgba(37,26,2,1)] space-y-4">
+            <div>
+                <div class="font-label-caps text-xs text-primary font-bold uppercase tracking-wider">Secure Ballot Login</div>
+                <h3 class="font-headline-md text-base uppercase text-on-surface mt-1">Voter Credentials Verification</h3>
+            </div>
+
+            <div class="space-y-3">
+                <div>
+                    <label class="font-label-caps text-[10px] text-on-surface-variant block mb-1">Voter ID / EPIC Number</label>
+                    <input type="text" id="auth-voter-id" value="DL/01/2024/789012" placeholder="e.g. DL/01/2024/789012" class="bg-surface-container-low border-2 border-on-surface px-3 py-2 text-sm text-on-surface font-body-md w-full outline-none focus:bg-surface shadow-[2px_2px_0px_0px_rgba(37,26,2,1)]">
+                </div>
+
+                <div>
+                    <label class="font-label-caps text-[10px] text-on-surface-variant block mb-1">Full Name</label>
+                    <input type="text" id="auth-name" value="Rajesh Kumar" placeholder="e.g. Rajesh Kumar" class="bg-surface-container-low border-2 border-on-surface px-3 py-2 text-sm text-on-surface font-body-md w-full outline-none focus:bg-surface shadow-[2px_2px_0px_0px_rgba(37,26,2,1)]">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="font-label-caps text-[10px] text-on-surface-variant block mb-1">State / UT</label>
+                        <select id="auth-state" class="bg-surface-container-low border-2 border-on-surface px-3 py-2 text-xs text-on-surface font-body-md w-full outline-none focus:bg-surface shadow-[2px_2px_0px_0px_rgba(37,26,2,1)] cursor-pointer">
+                            <option value="Andaman & Nicobar Islands">Andaman & Nicobar Islands</option>
+                            <option value="Andhra Pradesh">Andhra Pradesh</option>
+                            <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                            <option value="Assam">Assam</option>
+                            <option value="Bihar">Bihar</option>
+                            <option value="Chandigarh">Chandigarh</option>
+                            <option value="Chhattisgarh">Chhattisgarh</option>
+                            <option value="Dadra & Nagar Haveli and Daman & Diu">Dadra & Nagar Haveli and Daman & Diu</option>
+                            <option value="Delhi" selected>Delhi</option>
+                            <option value="Goa">Goa</option>
+                            <option value="Gujarat">Gujarat</option>
+                            <option value="Haryana">Haryana</option>
+                            <option value="Himachal Pradesh">Himachal Pradesh</option>
+                            <option value="Jammu & Kashmir">Jammu & Kashmir</option>
+                            <option value="Jharkhand">Jharkhand</option>
+                            <option value="Karnataka">Karnataka</option>
+                            <option value="Kerala">Kerala</option>
+                            <option value="Ladakh">Ladakh</option>
+                            <option value="Lakshadweep">Lakshadweep</option>
+                            <option value="Madhya Pradesh">Madhya Pradesh</option>
+                            <option value="Maharashtra">Maharashtra</option>
+                            <option value="Manipur">Manipur</option>
+                            <option value="Meghalaya">Meghalaya</option>
+                            <option value="Mizoram">Mizoram</option>
+                            <option value="Nagaland">Nagaland</option>
+                            <option value="Odisha">Odisha</option>
+                            <option value="Puducherry">Puducherry</option>
+                            <option value="Punjab">Punjab</option>
+                            <option value="Rajasthan">Rajasthan</option>
+                            <option value="Sikkim">Sikkim</option>
+                            <option value="Tamil Nadu">Tamil Nadu</option>
+                            <option value="Telangana">Telangana</option>
+                            <option value="Tripura">Tripura</option>
+                            <option value="Uttar Pradesh">Uttar Pradesh</option>
+                            <option value="Uttarakhand">Uttarakhand</option>
+                            <option value="West Bengal">West Bengal</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="font-label-caps text-[10px] text-on-surface-variant block mb-1">Constituency / EPIC Address</label>
+                        <input type="text" id="auth-address" value="Chandni Chowk" placeholder="e.g. Chandni Chowk" class="bg-surface-container-low border-2 border-on-surface px-3 py-2 text-sm text-on-surface font-body-md w-full outline-none focus:bg-surface shadow-[2px_2px_0px_0px_rgba(37,26,2,1)]">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="font-label-caps text-[10px] text-on-surface-variant block mb-1">Aadhaar Last 4 Digits</label>
+                        <input type="password" id="auth-aadhaar" maxLength="4" value="4782" placeholder="XXXX" class="bg-surface-container-low border-2 border-on-surface px-3 py-2 text-sm text-on-surface font-body-md w-full outline-none focus:bg-surface shadow-[2px_2px_0px_0px_rgba(37,26,2,1)]">
+                    </div>
+                    <div>
+                        <label class="font-label-caps text-[10px] text-on-surface-variant block mb-1">Phone Number</label>
+                        <input type="text" id="auth-phone" maxLength="10" value="9876543210" placeholder="e.g. 9876543210" class="bg-surface-container-low border-2 border-on-surface px-3 py-2 text-sm text-on-surface font-body-md w-full outline-none focus:bg-surface shadow-[2px_2px_0px_0px_rgba(37,26,2,1)]">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="font-label-caps text-[10px] text-on-surface-variant block mb-1">Voter Photo ID</label>
+                    <div class="flex items-center gap-3 bg-surface-container-low border-2 border-on-surface px-3 py-2 cursor-pointer relative shadow-[2px_2px_0px_0px_rgba(37,26,2,1)]">
+                        <span class="material-symbols-outlined text-base">photo_camera</span>
+                        <span id="auth-photo-status" class="text-xs font-label-caps text-on-surface-variant">Upload photo ID...</span>
+                        <input type="file" id="auth-photo" accept="image/*" class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="handleAuthPhotoUpload(this)">
+                    </div>
+                </div>
+            </div>
+
+            <div id="auth-error-msg" class="hidden p-3 border-2 border-on-surface text-xs font-label-caps bg-error-container text-on-error-container"></div>
+
+            <div class="flex gap-3 pt-2">
+                <button class="bg-surface text-on-surface border-2 border-on-surface px-4 py-2.5 font-label-caps text-xs font-bold shadow-[2px_2px_0px_0px_rgba(37,26,2,1)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all flex-1" onclick="closeAuthModal()">CANCEL</button>
+                <button class="bg-primary text-on-primary border-2 border-on-surface px-4 py-2.5 font-label-caps text-xs font-bold shadow-[3px_3px_0px_0px_rgba(37,26,2,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_0px_rgba(37,26,2,1)] active:scale-95 transition-all flex-[1.5]" onclick="submitAuth()">VERIFY & SIGN IN →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: LOK SABHA CANDIDATE BALLOT SHEET -->
+    <div id="ballot-paper-modal" class="fixed inset-0 bg-on-surface/85 backdrop-blur-md z-[1500] hidden items-center justify-center p-4">
+        <div class="w-full max-w-[500px] bg-surface border-4 border-on-surface p-6 shadow-[8px_8px_0px_0px_rgba(37,26,2,1)] space-y-4">
+            <div>
+                <div class="font-label-caps text-xs text-primary font-bold uppercase tracking-wider">Lok Sabha General Election 2026</div>
+                <h3 class="font-headline-md text-base uppercase text-on-surface mt-1">Official Candidate Ballot Sheet</h3>
+            </div>
+
+            <div class="space-y-3" id="ballot-candidates-list">
+                <!-- Candidate Options -->
+                <div class="flex items-center gap-4 p-4 bg-surface-container border-2 border-on-surface shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-secondary-container/20 cursor-pointer transition-all" onclick="selectBallotCandidate('C1')">
+                    <input type="radio" name="ballot-cand" id="opt-C1" value="C1" class="w-4 h-4 accent-primary cursor-pointer">
+                    <span class="text-3xl">🪷</span>
+                    <div class="flex-grow">
+                        <div class="text-sm font-bold text-on-surface">Rajesh Sharma</div>
+                        <div class="text-[10px] font-label-caps text-on-surface-variant">Bharatiya Janata Party (BJP)</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4 p-4 bg-surface-container border-2 border-on-surface shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-secondary-container/20 cursor-pointer transition-all" onclick="selectBallotCandidate('C2')">
+                    <input type="radio" name="ballot-cand" id="opt-C2" value="C2" class="w-4 h-4 accent-primary cursor-pointer">
+                    <span class="text-3xl">✋</span>
+                    <div class="flex-grow">
+                        <div class="text-sm font-bold text-on-surface">Sunita Devi</div>
+                        <div class="text-[10px] font-label-caps text-on-surface-variant">Indian National Congress (INC)</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4 p-4 bg-surface-container border-2 border-on-surface shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-secondary-container/20 cursor-pointer transition-all" onclick="selectBallotCandidate('C3')">
+                    <input type="radio" name="ballot-cand" id="opt-C3" value="C3" class="w-4 h-4 accent-primary cursor-pointer">
+                    <span class="text-3xl">🧹</span>
+                    <div class="flex-grow">
+                        <div class="text-sm font-bold text-on-surface">Arvind Kejriwal Jr.</div>
+                        <div class="text-[10px] font-label-caps text-on-surface-variant">Aam Aadmi Party (AAP)</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-4 p-4 bg-surface-container border-2 border-on-surface shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:bg-secondary-container/20 cursor-pointer transition-all" onclick="selectBallotCandidate('C4')">
+                    <input type="radio" name="ballot-cand" id="opt-C4" value="C4" class="w-4 h-4 accent-primary cursor-pointer">
+                    <span class="text-3xl">🪁</span>
+                    <div class="flex-grow">
+                        <div class="text-sm font-bold text-on-surface">Independent Candidate</div>
+                        <div class="text-[10px] font-label-caps text-on-surface-variant">IND (KITE)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex gap-3 pt-2">
+                <button class="bg-surface text-on-surface border-2 border-on-surface px-4 py-2.5 font-label-caps text-xs font-bold shadow-[2px_2px_0px_0px_rgba(37,26,2,1)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all flex-1" onclick="closeBallotModal()">CANCEL</button>
+                <button class="bg-primary text-on-primary border-2 border-on-surface px-4 py-2.5 font-label-caps text-xs font-bold shadow-[3px_3px_0px_0px_rgba(37,26,2,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0px_0px_rgba(37,26,2,1)] active:scale-95 transition-all flex-[1.5]" onclick="submitBallotVote()">CONFIRM BALLOT VOTE →</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: VVPAT COUNTDOWN / RECEIPT CODE -->
+    <div id="vvpat-modal" class="fixed inset-0 bg-on-surface/85 backdrop-blur-md z-[2000] hidden items-center justify-center p-4">
+        <!-- VVPAT Paper audit slip screen -->
+        <div id="vvpat-slip-container" class="bg-on-surface text-surface border-4 border-on-surface p-6 shadow-[8px_8px_0px_0px_rgba(37,26,2,1)] space-y-4 hidden flex-col items-center">
+            <div class="font-label-caps text-xs text-secondary-fixed uppercase border-b border-outline-variant/30 pb-2 w-full text-center font-bold">
+                Step 3 of 3 — Verified Paper Trail
+            </div>
+            <div class="flex flex-col items-center py-4 space-y-4">
+                <div class="text-xs text-surface-variant font-label-caps">Paper audit slip visible for 3 seconds:</div>
+                
+                <!-- Printed paper ticket mock -->
+                <div class="bg-[#fffff8] text-on-background border-4 border-on-background p-6 rounded-none shadow-2xl w-64 text-center transform -rotate-1 torn-edge">
+                    <div class="font-label-caps text-[9px] font-bold border-b-2 border-dashed border-on-surface-variant pb-2 mb-4 tracking-wider text-on-surface-variant">
+                        VVPAT PAPER AUDIT SLIP
+                    </div>
+                    <div class="text-5xl mb-2" id="vvpat-slip-symbol">01</div>
+                    <div class="text-sm font-bold tracking-tight text-on-surface" id="vvpat-slip-name">Scaling Freedom</div>
+                    <div class="text-[10px] text-on-surface-variant/80 mt-1 font-bold" id="vvpat-slip-party">L2 INFRASTRUCTURE</div>
+                    <div class="font-mono text-[8px] text-on-surface-variant/50 border-t border-dashed border-on-surface-variant mt-4 pt-2">
+                        TX_SECURE_HASH: 0x8dfa9e...
+                    </div>
+                </div>
+
+                <div class="text-[10px] text-surface-variant font-label-caps mt-4 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm animate-spin">sync</span>
+                    Sealing block in progress... <span id="vvpat-countdown" class="font-bold text-secondary">3s</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Block chain mining loader screen -->
+        <div id="vvpat-loading-container" class="bg-surface border-4 border-on-surface p-12 shadow-[8px_8px_0px_0px_rgba(37,26,2,1)] text-center space-y-3 hidden flex-col items-center">
+            <span class="material-symbols-outlined text-4xl text-primary animate-spin">sync_alt</span>
+            <div class="font-label-caps text-xs font-bold text-on-surface-variant">RECORDING ON BLOCKCHAIN LEDGER...</div>
+        </div>
+
+        <!-- Receipt Code Display screen -->
+        <div id="vvpat-receipt-container" class="bg-secondary-container border-4 border-on-surface p-6 shadow-[8px_8px_0px_0px_rgba(37,26,2,1)] space-y-4 max-w-md w-full hidden flex-col">
+            <div class="font-label-caps text-xs text-on-secondary-container uppercase border-b-2 border-on-surface pb-2 font-bold flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-base">check_circle</span>
+                VOTE RECORDED SUCCESSFULLY
+            </div>
+            
+            <p class="font-body-md text-xs text-on-secondary-fixed-variant leading-relaxed">
+                Please copy and save your unique cryptographic receipt code. You can use it in the Ledger / Verify portal to audit that your vote was tallied correctly.
+            </p>
+            
+            <div class="space-y-1">
+                <div class="font-label-caps text-[9px] text-on-surface-variant">Your Cryptographic Receipt Hash</div>
+                <div class="bg-surface border-2 border-on-surface p-3 font-mono text-[10px] break-all text-primary font-bold shadow-[2px_2px_0px_0px_rgba(37,26,2,1)] select-all" id="receipt-hash-display">
+                    da71...
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+                <div class="bg-surface border-2 border-on-surface p-2 shadow-[2px_2px_0px_0px_rgba(37,26,2,1)]">
+                    <div class="font-label-caps text-[8px] text-on-surface-variant">Block #</div>
+                    <div class="text-xs font-bold truncate mt-0.5" id="receipt-block-display">18,442,110</div>
+                </div>
+                <div class="bg-surface border-2 border-on-surface p-2 shadow-[2px_2px_0px_0px_rgba(37,26,2,1)]">
+                    <div class="font-label-caps text-[8px] text-on-surface-variant">Time</div>
+                    <div class="text-xs font-bold truncate mt-0.5" id="receipt-time-display">12:44:02</div>
+                </div>
+                <div class="bg-surface border-2 border-on-surface p-2 shadow-[2px_2px_0px_0px_rgba(37,26,2,1)]">
+                    <div class="font-label-caps text-[8px] text-on-surface-variant">Status</div>
+                    <div class="text-xs font-bold text-secondary truncate mt-0.5">✓ SYNCD</div>
+                </div>
+            </div>
+
+            <div class="flex gap-2 pt-2">
+                <button id="receipt-copy-btn" class="bg-surface text-on-surface border-2 border-on-surface px-3 py-2 font-label-caps text-[10px] font-bold shadow-[2px_2px_0px_0px_rgba(37,26,2,1)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all flex items-center gap-1.5" onclick="copyReceiptHash()">
+                    <span class="material-symbols-outlined text-sm">content_copy</span>
+                    <span>COPY HASH</span>
+                </button>
+                <button class="bg-primary text-on-primary border-2 border-on-surface px-4 py-2 font-label-caps text-[10px] font-bold shadow-[2px_2px_0px_0px_rgba(37,26,2,1)] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all ml-auto" onclick="closeReceiptModal()">
+                    DONE
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: DYNAMIC 3D VOTER CARD LANYARD -->
+    <div id="profile-modal" class="fixed inset-0 bg-on-surface/85 backdrop-blur-md z-[2000] hidden flex-col items-center justify-center p-4">
+        <!-- Header -->
+        <div class="absolute top-6 left-6 right-6 flex justify-between items-center border-b-2 border-surface/20 pb-4">
+            <div>
+                <div class="font-label-caps text-xs text-primary font-bold tracking-widest uppercase">Secure 3D Identity Badge</div>
+                <div class="font-headline-md text-sm uppercase text-surface mt-1" id="profile-badge-title">Your Voter ID Card</div>
+            </div>
+            <button onclick="closeProfileModal()" class="bg-surface text-on-surface border-2 border-on-surface rounded-full w-9 h-9 flex items-center justify-center font-bold text-sm cursor-pointer hover:bg-surface-container transition-all active:scale-95 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">✕</button>
+        </div>
+
+        <!-- 3D Card Interactive Component container -->
+        <div class="w-full max-w-[340px] h-[520px] flex items-center justify-center relative mt-12">
+            
+            <!-- Interactive 3D CSS Card Wrapper -->
+            <div id="css-3d-card-wrapper" class="css-3d-card-wrapper" onclick="flipProfileCard()">
+                <div id="css-3d-card" class="css-3d-card">
+                    <!-- Front face -->
+                    <div class="card-face">
+                        <img id="card-front-img" class="w-full h-full object-cover" src="" alt="Voter Card Front"/>
+                    </div>
+                    <!-- Back face -->
+                    <div class="card-face card-face-back">
+                        <img id="card-back-img" class="w-full h-full object-cover" src="" alt="Voter Card Back"/>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer actions & help tip -->
+        <div class="absolute bottom-8 flex flex-col items-center gap-2">
+            <button class="bg-error-container text-on-error-container border-2 border-on-surface px-6 py-2.5 font-label-caps text-xs font-bold shadow-[3px_3px_0px_0px_rgba(37,26,2,1)] hover:translate-x-[0.5px] hover:translate-y-[0.5px] hover:shadow-[1.5px_1.5px_0px_0px_rgba(37,26,2,1)] active:scale-95 transition-all" onclick="signOutVoter()">🚪 SIGN OUT SESSION</button>
+            <div class="bg-surface text-on-surface border-2 border-on-surface px-4 py-2 text-[10px] font-label-caps pointer-events-none text-center shadow-[3px_3px_0px_0px_rgba(37,26,2,1)]">
+                🖱 Drag/Move cursor around card to tilt in 3D · Click card to flip!
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Canvas Helpers (Hidden) -->
+    <canvas id="helper-canvas-front" width="512" height="768" class="hidden"></canvas>
+    <canvas id="helper-canvas-back" width="512" height="768" class="hidden"></canvas>
+
+    <script>
+        // ── ELECTION & CANDIDATE DATA ──────────────────────────────
+        const CANDIDATES = {
+            'C1': { id: 'C1', name: 'Rajesh Sharma', symbol: '🪷', party: 'BJP (LOTUS)', color: '#ff9933' },
+            'C2': { id: 'C2', name: 'Sunita Devi', symbol: '✋', party: 'INC (HAND)', color: '#138808' },
+            'C3': { id: 'C3', name: 'Arvind Kejriwal Jr.', symbol: '🧹', party: 'AAP (BROOM)', color: '#006e2e' },
+            'C4': { id: 'C4', name: 'Independent', symbol: '🪁', party: 'IND (KITE)', color: '#b8006b' },
+            'VS': { id: 'VS', name: 'Vidhan Sabha Election', symbol: 'VS', party: 'STATE LEGISLATIVE ASSEMBLY', color: '#7f8c8d' }
+        };
+
+        const API_BASE = window.location.port === '3000' ? '' : 'http://localhost:3000';
+
+        // ── BLOCKCHAIN ENGINE & LOCAL STATE ────────────────────────
+        let activeTab = 'proposals';
+        let blockchain = [];
+        let voteIndex = {}; // Maps receiptCode -> blockIndex
+        let usedVoters = new Set();
+        let voterSession = null; // { voterId, name, constituency, token, photo }
+        let lastReceipt = null;
+        let selectedBlockIdx = 0;
+        let authPhotoBase64 = null;
+        
+        // Base starting counts matching the design template (LS split + VS)
+        const BASE_C1_VOTES = 1200000;
+        const BASE_C2_VOTES = 750000;
+        const BASE_C3_VOTES = 400000;
+        const BASE_C4_VOTES = 91002;
+        const BASE_VS_VOTES = 1399820;
+
+        let localVotesC1 = 0;
+        let localVotesC2 = 0;
+        let localVotesC3 = 0;
+        let localVotesC4 = 0;
+        let localVotesVS = 0;
+
+        // Helper SHA-256 function
+        async function sha(msg) {
+            const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(String(msg)));
+            return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        // Initialize blockchain with Genesis + 12 realistic sample blocks
+        async function buildInitialChain() {
+            try {
+                const resBlocks = await fetch(`${API_BASE}/api/blockchain`).then(r => r.json());
+                blockchain = resBlocks;
+                
+                // Re-populate voteIndex
+                voteIndex = {};
+                blockchain.forEach(b => {
+                    b.votes.forEach(v => {
+                        voteIndex[v.receiptCode] = b.index;
+                    });
+                });
+
+                // Fetch tally stats
+                const resTally = await fetch(`${API_BASE}/api/tally`).then(r => r.json());
+                localVotesC1 = resTally.localVotesC1;
+                localVotesC2 = resTally.localVotesC2;
+                localVotesC3 = resTally.localVotesC3;
+                localVotesC4 = resTally.localVotesC4;
+                localVotesVS = resTally.localVotesVS;
+
+                selectedBlockIdx = blockchain.length - 1;
+            } catch (err) {
+                console.error("Failed to load blockchain from server:", err);
+            }
+        }
+
+        // ── NAVIGATION CONTROLLER ──────────────────────────────────
+        function switchTab(tabId) {
+            activeTab = tabId;
+            document.querySelectorAll('.tab-panel').forEach(panel => {
+                panel.classList.add('hidden');
+            });
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            // Reset active style on links
+            document.querySelectorAll('.nav-link, nav a').forEach(link => {
+                link.classList.remove('text-primary', 'border-b-2', 'border-primary', 'pb-1');
+                link.classList.add('text-on-surface-variant');
+            });
+
+            // Set active style on current link
+            const activeLink = document.getElementById(`nav-${tabId}`);
+            if (activeLink) {
+                activeLink.classList.remove('text-on-surface-variant');
+                activeLink.classList.add('text-primary', 'border-b-2', 'border-primary', 'pb-1');
+            }
+
+            // Sync visual data
+            if (tabId === 'ledger') {
+                renderVisualChain();
+                renderBlockDetail(selectedBlockIdx);
+            } else if (tabId === 'community') {
+                updateResultsTally();
+            }
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+            }
+        }
+
+        // ── DYNAMIC CANVAS CARD TEXTURE GENERATORS ────────────────
+        function renderCardFront(voterId, name, state, constituency, photoBase64, isGuest, callback) {
+            const canvas = document.getElementById('helper-canvas-front');
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = '#fff8f2';
+            ctx.fillRect(0, 0, 512, 768);
+
+            // Brutalist borders
+            ctx.strokeStyle = '#251a02';
+            ctx.lineWidth = 14;
+            ctx.strokeRect(7, 7, 498, 754);
+            ctx.strokeStyle = '#8f4e00';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(20, 20, 472, 728);
+
+            // Tricolor band
+            ctx.fillStyle = '#ff9933'; ctx.fillRect(22, 22, 468, 12);
+            ctx.fillStyle = '#ffffff'; ctx.fillRect(22, 34, 468, 12);
+            ctx.fillStyle = '#138808'; ctx.fillRect(22, 46, 468, 12);
+
+            // Headers
+            ctx.fillStyle = '#251a02';
+            ctx.font = 'bold 22px "Anybody", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('ELECTION COMMISSION OF INDIA', 256, 110);
+            
+            ctx.fillStyle = '#8f4e00';
+            ctx.font = 'bold 10px "Space Mono", monospace';
+            ctx.fillText('SECURE CRYPTOGRAPHIC VOTER IDENTITY', 256, 135);
+
+            // Divider
+            ctx.strokeStyle = '#251a02';
+            ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.moveTo(35, 155); ctx.lineTo(477, 155); ctx.stroke();
+
+            // Photo frame
+            ctx.fillStyle = '#ffecc9';
+            ctx.strokeStyle = '#251a02';
+            ctx.lineWidth = 4;
+            ctx.fillRect(176, 180, 160, 190);
+            ctx.strokeRect(176, 180, 160, 190);
+
+            const drawTextDetails = () => {
+                ctx.fillStyle = '#251a02';
+                ctx.font = 'bold 18px "Anybody", sans-serif';
+                ctx.fillText(isGuest ? 'GUEST AUDITOR' : name.toUpperCase(), 256, 405);
+
+                ctx.fillStyle = '#8f4e00';
+                ctx.font = 'bold 14px "Space Mono", monospace';
+                ctx.fillText(isGuest ? 'GUEST-2026' : voterId, 256, 435);
+
+                ctx.fillStyle = '#554336';
+                ctx.font = 'bold 11px "Space Mono", monospace';
+                ctx.fillText(isGuest ? 'STATE: ALL INDIA' : `STATE: ${state.toUpperCase()}`, 256, 465);
+
+                ctx.fillStyle = '#554336';
+                ctx.font = '11px "Work Sans", sans-serif';
+                ctx.fillText(isGuest ? 'CONSTITUENCY: ' + constituency.toUpperCase() : `CONSTITUENCY: ${constituency.toUpperCase()}`, 256, 490);
+
+                // Verification seal
+                ctx.fillStyle = '#8dfa9e';
+                ctx.strokeStyle = '#006e2e';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(60, 520, 392, 44, 4);
+                ctx.fill(); ctx.stroke();
+
+                ctx.fillStyle = '#002109';
+                ctx.font = 'bold 12px "Space Mono", monospace';
+                ctx.fillText('✓ SECURE BLOCKCHAIN SESSION SYNCED', 256, 546);
+
+                ctx.fillStyle = '#554336';
+                ctx.font = '9px "Space Mono", monospace';
+                ctx.fillText('DYNAMIC 3D CRYPTO IDENTITY', 256, 680);
+                ctx.fillText('HORN OK VOTE · BLOCKCHAIN DEMOCRACY', 256, 700);
+
+                callback(canvas.toDataURL('image/png'));
+            };
+
+            if (photoBase64) {
+                const img = new Image();
+                img.onload = () => {
+                    ctx.drawImage(img, 178, 182, 156, 186);
+                    drawTextDetails();
+                };
+                img.src = photoBase64;
+            } else {
+                ctx.fillStyle = '#8f4e00';
+                ctx.font = '84px "Anybody", sans-serif';
+                ctx.fillText('☸', 256, 290);
+                drawTextDetails();
+            }
+        }
+
+        function renderCardBack(token, isGuest, callback) {
+            const canvas = document.getElementById('helper-canvas-back');
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = '#fff8f2';
+            ctx.fillRect(0, 0, 512, 768);
+
+            ctx.strokeStyle = '#251a02';
+            ctx.lineWidth = 14;
+            ctx.strokeRect(7, 7, 498, 754);
+
+            ctx.fillStyle = '#251a02';
+            ctx.font = 'bold 22px "Anybody", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('SECURITY METRICS', 256, 100);
+
+            ctx.fillStyle = '#554336';
+            ctx.font = 'bold 12px "Space Mono", monospace';
+            ctx.fillText('1. Keep your receipt private.', 256, 170);
+            ctx.fillText('2. Verify via the public receipt code.', 256, 210);
+            ctx.fillText('3. Tampering breaks hash validity.', 256, 250);
+
+            // Seal Logo in background
+            ctx.fillStyle = 'rgba(143, 78, 0, 0.05)';
+            ctx.beginPath(); ctx.arc(256, 430, 90, 0, Math.PI * 2); ctx.fill();
+            
+            ctx.fillStyle = 'rgba(143, 78, 0, 0.2)';
+            ctx.font = 'bold 64px "Anybody", sans-serif';
+            ctx.fillText('⛓', 256, 450);
+
+            ctx.fillStyle = '#251a02';
+            ctx.font = 'bold 12px "Anybody", sans-serif';
+            ctx.fillText('SHA-256 SESSION TOKEN', 256, 580);
+
+            ctx.fillStyle = '#8f4e00';
+            ctx.font = '10px "Space Mono", monospace';
+            const displayToken = token ? token : '0000000000000000000000000000000000000000000000000000000000000000';
+            ctx.fillText(displayToken.slice(0, 32), 256, 615);
+            ctx.fillText(displayToken.slice(32), 256, 635);
+
+            callback(canvas.toDataURL('image/png'));
+        }
+
+        // Update Nav Container layout based on session state
+        function updateNavSessionUI() {
+            const container = document.getElementById('auth-nav-container');
+            if (voterSession) {
+                container.innerHTML = `
+                    <button class="bg-primary-fixed text-on-primary-fixed border-2 border-on-surface px-4 py-2 font-label-caps text-xs font-bold shadow-[2px_2px_0px_0px_rgba(37,26,2,1)] hover:translate-x-[0.5px] hover:translate-y-[0.5px] hover:shadow-none transition-all active:scale-95" onclick="openProfileModal()">
+                        👤 PROFILE
+                    </button>
+                    <button class="bg-error-container text-on-error-container border-2 border-on-surface px-4 py-2 font-label-caps text-xs font-bold shadow-[2px_2px_0px_0px_rgba(37,26,2,1)] hover:translate-x-[0.5px] hover:translate-y-[0.5px] hover:shadow-none transition-all active:scale-95" onclick="signOutVoter()">
+                        🚪 OUT
+                    </button>
+                `;
+            } else {
+                container.innerHTML = `
+                    <button id="auth-btn" class="bg-primary text-on-primary font-label-caps uppercase px-6 py-2 border-2 border-on-surface block-shadow-on-surface active:translate-y-0.5 active:shadow-none transition-all" onclick="openAuthModal()">
+                        Connect Wallet
+                    </button>
+                `;
+            }
+        }
+
+        // ── VOTER AUTH MODAL ──────────────────────────────────────
+        function openAuthModal() {
+            document.getElementById('auth-modal').classList.remove('hidden');
+            document.getElementById('auth-modal').classList.add('flex');
+            document.getElementById('auth-error-msg').classList.add('hidden');
+        }
+
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.add('hidden');
+            document.getElementById('auth-modal').classList.remove('flex');
+        }
+
+        function handleAuthPhotoUpload(input) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    authPhotoBase64 = e.target.result;
+                    document.getElementById('auth-photo-status').innerText = '✓ Photo uploaded';
+                    document.getElementById('auth-photo-status').classList.remove('text-on-surface-variant');
+                    document.getElementById('auth-photo-status').classList.add('text-secondary', 'font-bold');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        async function submitAuth() {
+            const voterId = document.getElementById('auth-voter-id').value.trim();
+            const name = document.getElementById('auth-name').value.trim();
+            const address = document.getElementById('auth-address').value.trim();
+            const aadhaar = document.getElementById('auth-aadhaar').value.trim();
+            const phone = document.getElementById('auth-phone').value.trim();
+
+            if (!voterId || !name || !address || aadhaar.length < 4 || phone.length < 10) {
+                const error = document.getElementById('auth-error-msg');
+                error.innerText = 'EPIC, Name, Address, 4-digit Aadhaar & 10-digit Phone required!';
+                error.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_BASE}/api/auth`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ voterId, name, constituency: address, aadhaar, phone })
+                });
+                
+                const data = await response.json();
+                if (!response.ok) {
+                    const error = document.getElementById('auth-error-msg');
+                    error.innerText = data.error || 'Authentication failed.';
+                    error.classList.remove('hidden');
+                    return;
+                }
+
+                voterSession = {
+                    voterId: data.voterId,
+                    name: data.name,
+                    state: document.getElementById('auth-state').value,
+                    constituency: data.constituency.slice(0, 30),
+                    token: data.token,
+                    photo: authPhotoBase64
+                };
+
+                closeAuthModal();
+                updateNavSessionUI();
+                
+                // Draw profile cards
+                renderCardFront(voterSession.voterId, voterSession.name, voterSession.state, voterSession.constituency, voterSession.photo, false, (frontData) => {
+                    document.getElementById('card-front-img').src = frontData;
+                });
+                renderCardBack(voterSession.token, false, (backData) => {
+                    document.getElementById('card-back-img').src = backData;
+                });
+
+                // Show voting ballots
+                showVotingBallots();
+            } catch (err) {
+                const error = document.getElementById('auth-error-msg');
+                error.innerText = 'Network error: ' + err.message;
+                error.classList.remove('hidden');
+            }
+        }
+
+        function signOutVoter() {
+            voterSession = null;
+            authPhotoBase64 = null;
+            document.getElementById('auth-photo-status').innerText = 'Upload photo ID...';
+            document.getElementById('auth-photo-status').classList.remove('text-secondary', 'font-bold');
+            document.getElementById('auth-photo-status').classList.add('text-on-surface-variant');
+            document.getElementById('auth-photo').value = '';
+            
+            // Restore voting booth landing card
+            document.getElementById('voting-booth-landing').classList.remove('hidden');
+            document.getElementById('election-ballots-grid').classList.add('hidden');
+
+            updateNavSessionUI();
+            closeProfileModal();
+            switchTab('proposals');
+        }
+
+        function handleEnterBooth() {
+            if (!voterSession) {
+                openAuthModal();
+            } else {
+                showVotingBallots();
+            }
+        }
+
+        function showVotingBallots() {
+            document.getElementById('voting-booth-landing').classList.add('hidden');
+            document.getElementById('election-ballots-grid').classList.remove('hidden');
+
+            if (voterSession) {
+                const lsDesc = document.getElementById('ballot-ls-desc');
+                const vsDesc = document.getElementById('ballot-vs-desc');
+                if (lsDesc) {
+                    lsDesc.innerHTML = `Direct democratic voting for the Parliamentary Representative of <strong>${voterSession.constituency}, ${voterSession.state}</strong>. Cast your vote securely to seal this block in the national ledger.`;
+                }
+                if (vsDesc) {
+                    vsDesc.innerHTML = `Direct public voting for the State Legislative Assembly of <strong>${voterSession.state}</strong>. The election cycle for this constituency is currently inactive (scheduled for late 2028).`;
+                }
+            }
+        }
+
+        // ── 3D CARD INTERACTS (NEO-BRUTALIST TILT) ────────────────
+        function openProfileModal() {
+            if (!voterSession) {
+                // If guest/draft
+                renderCardFront('GUEST-2026', 'GUEST AUDITOR', 'ALL STATES', 'ALL CONSTITUENCIES', null, true, (frontData) => {
+                    document.getElementById('card-front-img').src = frontData;
+                });
+                renderCardBack(null, true, (backData) => {
+                    document.getElementById('card-back-img').src = backData;
+                });
+                document.getElementById('profile-badge-title').innerText = 'Guest Auditor Card';
+            } else {
+                document.getElementById('profile-badge-title').innerText = 'Your Voter ID Card';
+            }
+
+            document.getElementById('profile-modal').classList.remove('hidden');
+            document.getElementById('profile-modal').classList.add('flex');
+            
+            // Trigger 3D tilt listener
+            const cardWrapper = document.getElementById('css-3d-card-wrapper');
+            const card = document.getElementById('css-3d-card');
+            
+            cardWrapper.onmousemove = (e) => {
+                const rect = cardWrapper.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                const rotateX = -(y / rect.height) * 35;
+                const rotateY = (x / rect.width) * 35;
+                card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) ${card.classList.contains('flipped') ? 'rotateY(180deg)' : ''}`;
+            };
+            
+            cardWrapper.onmouseleave = () => {
+                card.style.transform = card.classList.contains('flipped') ? 'rotateY(180deg)' : 'rotateX(0deg) rotateY(0deg)';
+            };
+        }
+
+        function closeProfileModal() {
+            document.getElementById('profile-modal').classList.add('hidden');
+            document.getElementById('profile-modal').classList.remove('flex');
+            document.getElementById('css-3d-card').classList.remove('flipped');
+        }
+
+        function flipProfileCard() {
+            const card = document.getElementById('css-3d-card');
+            card.classList.toggle('flipped');
+        }
+
+        // ── VOTE CASTING & VVPAT SIMULATION ───────────────────────
+        let activeCastingCandidate = null;
+        let selectedBallotCandidateId = null;
+
+        function selectBallotCandidate(candId) {
+            const radio = document.getElementById('opt-' + candId);
+            if (radio) radio.checked = true;
+            selectedBallotCandidateId = candId;
+        }
+
+        function closeBallotModal() {
+            document.getElementById('ballot-paper-modal').classList.add('hidden');
+            document.getElementById('ballot-paper-modal').classList.remove('flex');
+        }
+
+        function submitBallotVote() {
+            if (!selectedBallotCandidateId) {
+                alert('Please select a candidate representative!');
+                return;
+            }
+            closeBallotModal();
+            triggerVVPATFlow(selectedBallotCandidateId);
+        }
+
+        async function handleCastVote(candidateId) {
+            if (!voterSession) {
+                alert('Please Connect Wallet and complete Voter authentication first!');
+                openAuthModal();
+                return;
+            }
+
+            if (candidateId === 'LS') {
+                // Open Ballot sheet selection modal instead of immediately casting
+                selectedBallotCandidateId = null;
+                document.querySelectorAll('input[name="ballot-cand"]').forEach(r => r.checked = false);
+                document.getElementById('ballot-paper-modal').classList.remove('hidden');
+                document.getElementById('ballot-paper-modal').classList.add('flex');
+            } else {
+                // Direct cast for other elections (e.g. Vidhan Sabha when active)
+                triggerVVPATFlow(candidateId);
+            }
+        }
+
+        async function triggerVVPATFlow(candidateId) {
+            activeCastingCandidate = candidateId;
+
+            // Step 1: Open modal and show VVPAT slip
+            const cand = CANDIDATES[candidateId];
+            document.getElementById('vvpat-slip-symbol').innerText = cand.symbol;
+            document.getElementById('vvpat-slip-name').innerText = cand.name;
+            document.getElementById('vvpat-slip-party').innerText = cand.party;
+
+            const slip = document.getElementById('vvpat-slip-container');
+            const loader = document.getElementById('vvpat-loading-container');
+            const receipt = document.getElementById('vvpat-receipt-container');
+            
+            slip.classList.remove('hidden');
+            slip.classList.add('flex');
+            loader.classList.add('hidden');
+            receipt.classList.add('hidden');
+
+            document.getElementById('vvpat-modal').classList.remove('hidden');
+            document.getElementById('vvpat-modal').classList.add('flex');
+
+            // Run 3-second VVPAT screen hold
+            let timeLeft = 3;
+            document.getElementById('vvpat-countdown').innerText = `${timeLeft}s`;
+            const interval = setInterval(() => {
+                timeLeft--;
+                document.getElementById('vvpat-countdown').innerText = `${timeLeft}s`;
+                if (timeLeft <= 0) {
+                    clearInterval(interval);
+                    runLedgerSigningFlow(candidateId);
+                }
+            }, 1000);
+        }
+
+        async function runLedgerSigningFlow(candidateId) {
+            const slip = document.getElementById('vvpat-slip-container');
+            const loader = document.getElementById('vvpat-loading-container');
+            const receipt = document.getElementById('vvpat-receipt-container');
+
+            slip.classList.add('hidden');
+            loader.classList.remove('hidden');
+            loader.classList.add('flex');
+
+            try {
+                const response = await fetch(`${API_BASE}/api/vote`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        voterToken: voterSession.token,
+                        candidateId,
+                        constituency: `${voterSession.constituency}, ${voterSession.state}`
+                    })
+                });
+
+                const data = await response.json();
+                if (!response.ok) {
+                    alert('Voting failed: ' + (data.error || 'Unknown error'));
+                    loader.classList.add('hidden');
+                    return;
+                }
+
+                // Sync the blockchain from the server
+                await buildInitialChain();
+
+                // Sync visuals
+                syncStatsAndProgress();
+                initMarquee();
+
+                // Render successful receipt screen
+                document.getElementById('receipt-hash-display').innerText = data.receiptCode;
+                document.getElementById('receipt-block-display').innerText = `18,442,${97 + data.blockIndex}`;
+                document.getElementById('receipt-time-display').innerText = new Date(data.timestamp).toLocaleTimeString();
+
+                loader.classList.add('hidden');
+                receipt.classList.remove('hidden');
+                receipt.classList.add('flex');
+            } catch (err) {
+                alert('Network error casting vote: ' + err.message);
+                loader.classList.add('hidden');
+            }
+        }
+
+        function copyReceiptHash() {
+            const hashText = document.getElementById('receipt-hash-display').innerText;
+            navigator.clipboard.writeText(hashText).then(() => {
+                const btn = document.getElementById('receipt-copy-btn');
+                btn.innerHTML = `<span class="material-symbols-outlined text-sm">check</span><span>COPIED!</span>`;
+                setTimeout(() => {
+                    btn.innerHTML = `<span class="material-symbols-outlined text-sm">content_copy</span><span>COPY HASH</span>`;
+                }, 1500);
+            }).catch(() => {});
+        }
+
+        function closeReceiptModal() {
+            document.getElementById('vvpat-modal').classList.add('hidden');
+            document.getElementById('vvpat-modal').classList.remove('flex');
+            
+            // Sign out session once voted to prevent double voting session reuse
+            signOutVoter();
+        }
+
+        // ── SYNC STATS & LEDGER GENERAL TALLIES ─────────────────────
+        function syncStatsAndProgress() {
+            const c1Total = BASE_C1_VOTES + localVotesC1;
+            const c2Total = BASE_C2_VOTES + localVotesC2;
+            const c3Total = BASE_C3_VOTES + localVotesC3;
+            const c4Total = BASE_C4_VOTES + localVotesC4;
+            const vsTotal = BASE_VS_VOTES + localVotesVS;
+            const lsTotal = c1Total + c2Total + c3Total + c4Total;
+            const grandTotal = lsTotal + vsTotal;
+
+            const lsWeight = (lsTotal / grandTotal * 100).toFixed(1);
+            const vsWeight = (vsTotal / grandTotal * 100).toFixed(1);
+
+            // Proposals Panel Stats (LS card shows aggregate, VS shows VS total)
+            if (document.getElementById('stats-ls-votes')) {
+                document.getElementById('stats-ls-votes').innerText = lsTotal.toLocaleString();
+                document.getElementById('stats-ls-weight').innerText = `${lsWeight}%`;
+                document.getElementById('stats-vs-votes').innerText = vsTotal.toLocaleString();
+                document.getElementById('stats-vs-weight').innerText = `${vsWeight}%`;
+            }
+
+            // Quorum Progress
+            document.getElementById('stats-quorum-text').innerText = `${grandTotal.toLocaleString()} / 10,000,000`;
+            const pct = (grandTotal / 10000000 * 100).toFixed(1);
+            document.getElementById('stats-quorum-bar').style.width = `${pct}%`;
+            
+            // Block Height
+            const blockHeightOffset = 18442097 + blockchain.length;
+            document.getElementById('stats-block-height').innerText = blockHeightOffset.toLocaleString();
+
+            // ── Ledger Tab KPI Cards ──────────────────────────────────
+            updateLedgerKPIs();
+
+            // Sync Results Dashboard (in case view community is loaded)
+            updateResultsTally();
+        }
+
+        function updateLedgerKPIs() {
+            const totalBlockVotes = blockchain.filter(b => b.type === 'VOTE').length;
+            const allValid = blockchain.every(b => b.valid);
+            const integrityEl = document.getElementById('ledger-kpi-integrity');
+            const integrityBar = document.getElementById('ledger-kpi-integrity-bar');
+
+            // Use the full simulated grand total (base + local) for a realistic turnout
+            const grandTotal = (BASE_C1_VOTES + localVotesC1)
+                             + (BASE_C2_VOTES + localVotesC2)
+                             + (BASE_C3_VOTES + localVotesC3)
+                             + (BASE_C4_VOTES + localVotesC4)
+                             + (BASE_VS_VOTES + localVotesVS);
+
+            if (document.getElementById('ledger-kpi-blocks')) {
+                document.getElementById('ledger-kpi-blocks').innerText = blockchain.length.toLocaleString();
+                document.getElementById('ledger-kpi-votes').innerText = grandTotal.toLocaleString();
+                const turnoutPct = ((grandTotal / 12450000) * 100).toFixed(1);
+                document.getElementById('ledger-kpi-turnout').innerText = `${turnoutPct}%`;
+                if (integrityEl) {
+                    integrityEl.innerText = allValid ? 'SECURE' : 'BROKEN';
+                    integrityEl.style.color = allValid ? '#4caf50' : '#e53935';
+                    integrityBar.style.background = allValid ? '#4caf50' : '#e53935';
+                }
+            }
+        }
+
+        function updateResultsTally() {
+            const c1Total = BASE_C1_VOTES + localVotesC1;
+            const c2Total = BASE_C2_VOTES + localVotesC2;
+            const c3Total = BASE_C3_VOTES + localVotesC3;
+            const c4Total = BASE_C4_VOTES + localVotesC4;
+            const vsTotal = BASE_VS_VOTES + localVotesVS;
+            const lsTotal = c1Total + c2Total + c3Total + c4Total;
+            const grandTotal = lsTotal + vsTotal;
+
+            const c1Pct = (c1Total / grandTotal * 100).toFixed(1);
+            const c2Pct = (c2Total / grandTotal * 100).toFixed(1);
+            const c3Pct = (c3Total / grandTotal * 100).toFixed(1);
+            const c4Pct = (c4Total / grandTotal * 100).toFixed(1);
+            const vsPct = (vsTotal / grandTotal * 100).toFixed(1);
+
+            // Determine LS Winner (among C1-C4)
+            const lsCandidates = [
+                { cand: CANDIDATES['C1'], total: c1Total, pct: c1Pct },
+                { cand: CANDIDATES['C2'], total: c2Total, pct: c2Pct },
+                { cand: CANDIDATES['C3'], total: c3Total, pct: c3Pct },
+                { cand: CANDIDATES['C4'], total: c4Total, pct: c4Pct }
+            ];
+            lsCandidates.sort((a, b) => b.total - a.total);
+            const winner = lsCandidates[0];
+
+            if (document.getElementById('results-winner-symbol')) {
+                document.getElementById('results-winner-symbol').innerText = winner.cand.symbol;
+                document.getElementById('results-winner-name').innerText = winner.cand.name;
+                document.getElementById('results-winner-votes').innerText = `${winner.total.toLocaleString()} votes`;
+                document.getElementById('results-winner-percentage').innerText = `${winner.pct}% of votes cast`;
+            }
+
+            // Results details - per candidate rows
+            if (document.getElementById('results-votes-p1')) {
+                document.getElementById('results-votes-p1').innerText = c1Total.toLocaleString();
+                document.getElementById('results-weight-p1').innerText = `${c1Pct}%`;
+                document.getElementById('results-bar-p1').style.width = `${c1Pct}%`;
+
+                document.getElementById('results-votes-p2').innerText = c2Total.toLocaleString();
+                document.getElementById('results-weight-p2').innerText = `${c2Pct}%`;
+                document.getElementById('results-bar-p2').style.width = `${c2Pct}%`;
+
+                if (document.getElementById('results-votes-p3')) {
+                    document.getElementById('results-votes-p3').innerText = c3Total.toLocaleString();
+                    document.getElementById('results-weight-p3').innerText = `${c3Pct}%`;
+                    document.getElementById('results-bar-p3').style.width = `${c3Pct}%`;
+                }
+                if (document.getElementById('results-votes-p4')) {
+                    document.getElementById('results-votes-p4').innerText = c4Total.toLocaleString();
+                    document.getElementById('results-weight-p4').innerText = `${c4Pct}%`;
+                    document.getElementById('results-bar-p4').style.width = `${c4Pct}%`;
+                }
+                if (document.getElementById('results-votes-vs')) {
+                    document.getElementById('results-votes-vs').innerText = vsTotal.toLocaleString();
+                    document.getElementById('results-weight-vs').innerText = `${vsPct}%`;
+                    document.getElementById('results-bar-vs').style.width = `${vsPct}%`;
+                }
+            }
+
+            // KPIs
+            document.getElementById('kpi-total-votes').innerText = grandTotal.toLocaleString();
+            document.getElementById('kpi-blocks').innerText = blockchain.length;
+            const turnoutPct = (grandTotal / 12450000 * 100).toFixed(1);
+            document.getElementById('kpi-turnout').innerText = `${turnoutPct}%`;
+        }
+
+        // Live ledger marquee scrolling generator
+        function initMarquee() {
+            const marquee = document.getElementById('marquee-container');
+            let content = '';
+            
+            // Generate marquee elements based on the last 4 blocks
+            const displayBlocks = blockchain.slice(-4).reverse();
+            displayBlocks.forEach(b => {
+                const hexLabel = b.hash.slice(0, 10).toUpperCase();
+                const blockNum = 18442097 + b.index;
+                content += `
+                    <div class="flex gap-12 items-center px-6">
+                        <span class="font-label-caps text-primary-container text-body-lg flex items-center gap-2">
+                            <span class="material-symbols-outlined text-body-md" style="font-variation-settings: 'FILL' 1;">circle</span> TX_HASH_${hexLabel}
+                        </span>
+                        <span class="font-label-caps text-surface-variant opacity-40 text-body-lg">BLOCK #18,442,${blockNum}</span>
+                        <span class="font-label-caps text-secondary-fixed text-body-lg flex items-center gap-2">
+                            <span class="material-symbols-outlined text-body-md" style="font-variation-settings: 'FILL' 1;">check_circle</span> VERIFIED_SIG
+                        </span>
+                        <span class="font-label-caps text-surface-variant opacity-40 text-body-lg">STAMPED AT IST</span>
+                    </div>
+                `;
+            });
+            // Double the list for infinite scroll loop
+            marquee.innerHTML = content + content;
+        }
+
+        // ── PUBLIC LEDGER AUDIT SCREEN ─────────────────────────────
+        function renderVisualChain() {
+            const container = document.getElementById('blockchain-visual-chain');
+            container.innerHTML = '';
+
+            blockchain.forEach((b, idx) => {
+                const activeBorder = idx === selectedBlockIdx ? 'border-primary shadow-[2px_2px_0px_0px_rgba(143,78,0,1)]' : 'border-on-surface';
+                const statusBg = b.valid ? 'bg-secondary-container text-on-secondary-container' : 'bg-error-container text-on-error-container';
+                const indexLabel = String(b.index).padStart(2, '0');
+                const truncatedHash = b.hash.slice(0, 12) + '...';
+
+                const blockDiv = document.createElement('div');
+                blockDiv.className = `flex-shrink-0 border-4 p-4 min-w-[170px] cursor-pointer transition-all ${activeBorder} bg-surface hover:scale-[1.02]`;
+                blockDiv.onclick = () => renderBlockDetail(idx);
+                
+                blockDiv.innerHTML = `
+                    <div class="flex justify-between items-center border-b border-on-surface/10 pb-1.5 mb-2">
+                        <span class="font-mono text-xs font-bold text-on-surface-variant">BLOCK #${indexLabel}</span>
+                        <span class="text-[9px] px-1.5 py-0.2 border border-on-surface font-label-caps font-bold ${statusBg}">${b.valid ? 'VALID' : 'INVALID'}</span>
+                    </div>
+                    <div class="font-label-caps text-[10px] font-black uppercase truncate">${b.type}</div>
+                    <div class="font-mono text-[9px] text-on-surface-variant mt-1">${truncatedHash}</div>
+                `;
+
+                container.appendChild(blockDiv);
+
+                // Add arrow connection if not last
+                if (idx < blockchain.length - 1) {
+                    const arrow = document.createElement('div');
+                    arrow.className = 'flex-shrink-0 text-on-surface text-2xl px-1 font-bold';
+                    arrow.innerHTML = '➔';
+                    container.appendChild(arrow);
+                }
+            });
+        }
+
+        function renderBlockDetail(idx) {
+            selectedBlockIdx = idx;
+            renderVisualChain(); // update border highlights
+
+            const block = blockchain[idx];
+            const panel = document.getElementById('block-detail-panel');
+            const dateStr = new Date(block.timestamp).toLocaleString();
+            const integrityColor = block.valid ? 'text-secondary' : 'text-error';
+
+            let voteContentHTML = `<div class="text-xs text-on-surface-variant italic">No transactions in Genesis block</div>`;
+            if (block.votes.length > 0) {
+                const v = block.votes[0];
+                const cand = CANDIDATES[v.candidateId];
+                voteContentHTML = `
+                    <div class="space-y-2 font-mono text-[10px] bg-surface-container-low p-3 border border-on-surface/15">
+                        <div><span class="font-bold text-primary">Receipt Code:</span> ${v.receiptCode}</div>
+                        <div><span class="font-bold text-primary">Vote Hash:</span> ${v.voteHash}</div>
+                        <div><span class="font-bold text-primary">Salt:</span> ${v.salt}</div>
+                        <div class="border-t border-dashed border-on-surface/20 mt-2 pt-2">
+                            <span class="font-bold text-primary">Proposal Selected:</span> 0${cand.symbol} - ${cand.name} (${cand.party})
+                        </div>
+                    </div>
+                `;
+            }
+
+            panel.innerHTML = `
+                <div class="space-y-4">
+                    <div>
+                        <span class="font-label-caps text-[9px] text-primary tracking-widest uppercase">Block Index: #${block.index}</span>
+                        <h4 class="font-headline-md text-base uppercase mt-1 leading-none">${block.type} BLOCK</h4>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 text-xs font-mono">
+                        <div>
+                            <span class="block font-label-caps text-[9px] text-on-surface-variant">Timestamp</span>
+                            <span class="font-bold">${dateStr}</span>
+                        </div>
+                        <div>
+                            <span class="block font-label-caps text-[9px] text-on-surface-variant">Constituency</span>
+                            <span class="font-bold">${block.constituency}</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 text-xs font-mono">
+                        <div>
+                            <span class="block font-label-caps text-[9px] text-on-surface-variant">Merkle Root</span>
+                            <span class="font-bold select-all select-all select-all truncate block">${block.merkleRoot}</span>
+                        </div>
+                        <div>
+                            <span class="block font-label-caps text-[9px] text-on-surface-variant">Previous Block Hash</span>
+                            <span class="font-bold select-all select-all select-all truncate block text-on-surface-variant">${block.prevHash}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <span class="block font-label-caps text-[9px] text-on-surface-variant">Block SHA-256 Hash</span>
+                        <span class="font-mono text-xs font-bold break-all select-all text-primary block border border-on-surface p-2 bg-surface-container-low shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">${block.hash}</span>
+                    </div>
+
+                    <div>
+                        <span class="block font-label-caps text-[9px] text-on-surface-variant mb-1">Audit Validity Status</span>
+                        <span class="font-label-caps text-sm font-bold uppercase ${integrityColor}">
+                            ${block.valid ? '✓ HASH INTEGRITY SECURED' : '✗ INTEGRITY FAULT DETECTED'}
+                        </span>
+                    </div>
+
+                    <div class="border-t-2 border-on-surface/10 pt-4">
+                        <span class="block font-label-caps text-[9px] text-on-surface-variant mb-2">Block Payload Data</span>
+                        ${voteContentHTML}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Ledger Audit operations
+        async function validateLedger() {
+            try {
+                const res = await fetch(`${API_BASE}/api/audit/validate`, { method: 'POST' }).then(r => r.json());
+                await buildInitialChain();
+
+                const banner = document.getElementById('audit-banner');
+                banner.classList.remove('hidden', 'bg-secondary-container', 'text-on-secondary-container', 'bg-error-container', 'text-on-error-container');
+                if (res.valid) {
+                    banner.classList.add('bg-secondary-container', 'text-on-secondary-container');
+                    banner.innerHTML = `✓ LEDGER INTEGRITY VALID: ALL BLOCKS FULLY SYNCED AND UNCHANGED.`;
+                } else {
+                    banner.classList.add('bg-error-container', 'text-on-error-container');
+                    banner.innerHTML = `✗ LEDGER INTEGRITY BROKEN: RECOMPUTED HASH LINK MISMATCH DETECTED.`;
+                }
+
+                renderVisualChain();
+                renderBlockDetail(selectedBlockIdx);
+                updateLedgerKPIs();
+            } catch (err) {
+                alert('Validation error: ' + err.message);
+            }
+        }
+
+        async function simulateTamper() {
+            try {
+                await fetch(`${API_BASE}/api/audit/tamper`, { method: 'POST' }).then(r => r.json());
+                await buildInitialChain();
+
+                renderVisualChain();
+                renderBlockDetail(selectedBlockIdx);
+                updateLedgerKPIs();
+
+                const banner = document.getElementById('audit-banner');
+                banner.classList.remove('hidden', 'bg-secondary-container', 'text-on-secondary-container');
+                banner.classList.add('bg-error-container', 'text-on-error-container');
+                banner.innerHTML = `✗ TAMPER SIMULATION TRIGGERED: BLOCK #2 HASH REWRITTEN. CHAIN INTEGRITY COLLAPSED.`;
+                document.getElementById('undo-tamper-btn').classList.remove('hidden');
+            } catch (err) {
+                alert('Tamper simulation error: ' + err.message);
+            }
+        }
+
+        async function restoreChains() {
+            try {
+                await fetch(`${API_BASE}/api/audit/restore`, { method: 'POST' }).then(r => r.json());
+                await buildInitialChain();
+                
+                document.getElementById('audit-banner').classList.add('hidden');
+                renderVisualChain();
+                renderBlockDetail(selectedBlockIdx);
+                updateLedgerKPIs();
+            } catch (err) {
+                alert('Restore error: ' + err.message);
+            }
+        }
+
+        async function undoTamper() {
+            try {
+                await fetch(`${API_BASE}/api/audit/restore-integrity`, { method: 'POST' }).then(r => r.json());
+                await buildInitialChain();
+
+                const banner = document.getElementById('audit-banner');
+                banner.classList.remove('hidden', 'bg-error-container', 'text-on-error-container');
+                banner.classList.add('bg-secondary-container', 'text-on-secondary-container');
+                banner.innerHTML = `✓ TAMPER UNDONE: HASH INTEGRITY RECOMPUTED. ALL VOTES PRESERVED.`;
+
+                document.getElementById('undo-tamper-btn').classList.add('hidden');
+                renderVisualChain();
+                renderBlockDetail(selectedBlockIdx);
+                updateLedgerKPIs();
+            } catch (err) {
+                alert('Undo tamper error: ' + err.message);
+            }
+        }
+
+        function exportLedgerJSON() {
+            const blob = new Blob([JSON.stringify(blockchain, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `votechain-ledger-${Date.now()}.json`;
+            a.click();
+        }
+
+        function verifyBallotHash() {
+            const code = document.getElementById('verify-receipt-input').value.trim();
+            const results = document.getElementById('verify-results');
+            results.classList.remove('hidden');
+
+            if (!code) {
+                results.innerHTML = `<div class="text-xs font-mono font-bold text-error uppercase">Please paste a receipt hash code to query.</div>`;
+                return;
+            }
+
+            const blockIdx = voteIndex[code];
+            if (blockIdx === undefined) {
+                results.innerHTML = `
+                    <div class="bg-error-container text-on-error-container border-2 border-on-surface p-4 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] text-xs font-mono">
+                        <span class="font-bold">✗ VOTE RECORD NOT FOUND</span><br/>
+                        This receipt code does not exist in the blockchain database. Ensure the code is exact or ledger has not been tampered.
+                    </div>
+                `;
+            } else {
+                const block = blockchain[blockIdx];
+                results.innerHTML = `
+                    <div class="bg-secondary-container text-on-secondary-container border-2 border-on-surface p-4 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] text-xs font-mono space-y-2">
+                        <div><span class="font-bold">✓ VOTE VERIFIED AND TALLIED IN BLOCK #${blockIdx}</span></div>
+                        <div class="border-t border-dashed border-on-secondary-container/20 pt-1.5 space-y-1">
+                            <div><span class="font-bold">Timestamp:</span> ${new Date(block.timestamp).toLocaleString()}</div>
+                            <div><span class="font-bold">Constituency:</span> ${block.constituency}</div>
+                            <div><span class="font-bold">Block Integrity:</span> ${block.valid ? 'SECURE' : 'INVALID'}</div>
+                        </div>
+                    </div>
+                `;
+                renderBlockDetail(blockIdx);
+            }
+        }
+
+        // ── THREAT / ATTACK SIMULATOR TERMINAL LOGIC ──────────────
+        const delay = ms => new Promise(r => setTimeout(r, ms));
+        
+        async function runAttackSimulation(type) {
+            const console = document.getElementById('terminal-console');
+            console.innerHTML = ''; // Clear logs
+            
+            const print = (msg, color = 'text-surface-variant') => {
+                const line = document.createElement('div');
+                line.className = `${color} leading-relaxed`;
+                line.innerText = msg;
+                console.appendChild(line);
+                console.scrollTop = console.scrollHeight;
+            };
+
+            if (type === 'stuffing') {
+                print('[ ATTACK ] Initiating bulk vote stuffing — injecting 500 fake votes for candidate 01...');
+                await delay(600); print('[ ATTACK ] Attempting to bypass electoral roll signature verification...');
+                await delay(500); print('[ SYSTEM ] ✗ REJECTED: Authentication required. No valid cryptographic stakers signature found.', 'text-error font-bold');
+                await delay(550); print('[ ATTACK ] Attempting direct raw database ledger injection...');
+                await delay(400); print('[ SYSTEM ] ✗ REJECTED: Block signature checks failed. Merkle root hash discrepancy.', 'text-error font-bold');
+                await delay(500); print('[ RESULT ] Attack blocked. 0 stuffed votes recorded. Intruder IP logged.', 'text-secondary font-bold');
+            } else if (type === 'alteration') {
+                print('[ ATTACK ] Initiating database node takeover. Modifying block #2 ballot choice payload...');
+                await delay(600); print('[ ATTACK ] Overwriting vote records inside Block #2: Choice 02 -> Choice 01...');
+                await delay(450); print('[ ATTACK ] Re-mining block #2 locally to compute matching SHA-256 seal...');
+                await delay(500); print('[ SYSTEM ] Local computed Block #2 hash update: 8a73b1d2... (Success)', 'text-primary font-bold');
+                await delay(400); print('[ SYSTEM ] Running consensus peer-node validator audit checks...');
+                await delay(600); print('[ SYSTEM ] Block #3 linkage verify: prevHash (0x4b7c89...) does not match updated Block #2 hash (0x8a73b1d2...).', 'text-error font-bold');
+                await delay(450); print('[ SYSTEM ] ✗ VERIFY FAILED: Chain broken at Block #3 onward. Peer nodes rejecting modified chain.', 'text-error font-bold');
+                await delay(500); print('[ RESULT ] Database alteration prevented. Honest consensus nodes repaired ledger stream.', 'text-secondary font-bold');
+            } else if (type === 'double') {
+                print('[ ATTACK ] Voter DL/01/2024/789012 initiates second ballot on secondary device...');
+                await delay(600); print('[ SYSTEM ] Checking authentication request against blockchain elector state...');
+                await delay(500); print('[ SYSTEM ] SHA-256 session token matched: 7f3e9b2a... already located in USED_VOTERS set.', 'text-primary font-bold');
+                await delay(400); print('[ SYSTEM ] ✗ REJECTED: Triple-play / Double voting prevented. Session block allocation refused.', 'text-error font-bold');
+                await delay(500); print('[ RESULT ] Attack failed. Exactly one vote recorded. First ballot stands unchanged.', 'text-secondary font-bold');
+            } else if (type === 'rewrite') {
+                print('[ ATTACK ] Initiating 51% mining attack. Building alternative hash chain to overwrite transaction ledger...');
+                await delay(600); print('[ ATTACK ] Attempting to mine 1,000 blocks at difficulty level 4...');
+                await delay(500); print('[ COMPUTE ] Local node mining rate: ~1,500 hashes/sec...');
+                await delay(600); print('[ COMPUTE ] Calculated timeframe to rewrite national 90M election ledger: 34 years.', 'text-primary font-bold');
+                await delay(500); print('[ SYSTEM ] Honest distributed consensus stakers appending block height +1 every 2 seconds.', 'text-primary font-bold');
+                await delay(400); print('[ SYSTEM ] Alternative malicious chain lagging behind forever. Consensus rejects shorter chain.', 'text-error font-bold');
+                await delay(500); print('[ RESULT ] Rewrite economically and computationally impossible. Chain remains secure.', 'text-secondary font-bold');
+            }
+        }
+
+        // Initialize state on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            buildInitialChain().then(() => {
+                syncStatsAndProgress();
+                initMarquee();
+            });
+        });
+    </script>
+
+    <!-- Mini Auto-Rickshaw Scroll Follower -->
+    <div id="mini-auto-track">
+        <div id="mini-auto-road"></div>
+        <div id="mini-auto">
+            <svg id="mini-auto-svg" viewBox="0 0 160 96" xmlns="http://www.w3.org/2000/svg">
+                <circle id="mini-auto-puff" cx="8" cy="68" r="4" fill="#554336"/>
+
+                <!-- roof band (single smooth stroked curve, rounded ends) -->
+                <path d="M14,50 C6,38 10,22 26,18 C50,12 90,14 122,26 C136,31 142,40 136,50" fill="none" stroke="#e8c547" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M14,50 C6,38 10,22 26,18 C50,12 90,14 122,26 C136,31 142,40 136,50" fill="none" stroke="#a97f1f" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round" opacity="0.85"/>
+
+                <!-- lantern pole -->
+                <line x1="75" y1="22" x2="75" y2="52" stroke="#12352a" stroke-width="2"/>
+
+                <!-- windshield -->
+                <path d="M118,48 L138,52 L132,72 L114,68 Z" fill="#bcd4e8"/>
+
+                <!-- body -->
+                <rect x="16" y="54" width="108" height="26" rx="8" fill="#1a5c47"/>
+
+                <!-- seat cushions -->
+                <rect x="56" y="50" width="9" height="8" rx="3" fill="#e8d4b0"/>
+                <rect x="74" y="50" width="9" height="8" rx="3" fill="#e8d4b0"/>
+
+                <!-- grille -->
+                <line x1="62" y1="58" x2="62" y2="78" stroke="#12352a" stroke-width="2"/>
+                <line x1="67" y1="58" x2="67" y2="78" stroke="#12352a" stroke-width="2"/>
+                <line x1="72" y1="58" x2="72" y2="78" stroke="#12352a" stroke-width="2"/>
+                <line x1="77" y1="58" x2="77" y2="78" stroke="#12352a" stroke-width="2"/>
+                <line x1="82" y1="58" x2="82" y2="78" stroke="#12352a" stroke-width="2"/>
+
+                <!-- front chassis panel -->
+                <rect x="108" y="64" width="14" height="14" rx="2" fill="#e8d4b0"/>
+
+                <!-- dot decorations -->
+                <circle cx="24" cy="62" r="1.2" fill="#f2ead1"/>
+                <circle cx="32" cy="72" r="1.2" fill="#f2ead1"/>
+                <circle cx="22" cy="74" r="1.2" fill="#f2ead1"/>
+                <circle cx="96" cy="74" r="1.2" fill="#f2ead1"/>
+
+                <!-- lantern box -->
+                <rect x="70" y="50" width="10" height="12" fill="#1a1a1a"/>
+                <rect x="72.3" y="53" width="5.4" height="5.5" fill="#e8d24a"/>
+
+                <!-- shadows -->
+                <ellipse cx="24" cy="87" rx="13" ry="4" fill="#000000" opacity="0.15"/>
+                <ellipse cx="110" cy="87" rx="12" ry="4" fill="#000000" opacity="0.15"/>
+
+                <!-- wheels -->
+                <circle cx="24" cy="80" r="13" fill="#1a1a1a" class="auto-wheel"/>
+                <circle cx="24" cy="80" r="5.5" fill="#e8d24a"/>
+                <circle cx="110" cy="80" r="12" fill="#1a1a1a" class="auto-wheel"/>
+                <circle cx="110" cy="80" r="5" fill="#e8d24a"/>
+            </svg>
+        </div>
+    </div>
+    <script>
+        // ── 3D Mural Tilt on Mouse Move ──
+        (function () {
+            const wrapper = document.getElementById('mural-tilt-wrapper');
+            const card = document.getElementById('mural-tilt-card');
+            if (!wrapper || !card) return;
+            wrapper.addEventListener('mousemove', (e) => {
+                const rect = wrapper.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const cx = rect.width / 2, cy = rect.height / 2;
+                const rotateY = ((x - cx) / cx) * 12;
+                const rotateX = -((y - cy) / cy) * 12;
+                card.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.03)`;
+            });
+            wrapper.addEventListener('mouseleave', () => {
+                card.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
+            });
+        })();
+
+        // ── Mini Auto That Follows Scroll Progress ──
+        (function () {
+            const track = document.getElementById('mini-auto-track');
+            const auto = document.getElementById('mini-auto');
+            if (!track || !auto) return;
+            let lastPct = 0;
+            let puffTimeout = null;
+
+            function updateAutoPosition() {
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                const pct = docHeight > 0 ? window.scrollY / docHeight : 0;
+                const trackWidth = track.offsetWidth - auto.offsetWidth - 16;
+                auto.style.left = (8 + pct * trackWidth) + 'px';
+
+                auto.classList.toggle('facing-left', pct < lastPct);
+                lastPct = pct;
+
+                auto.classList.remove('puffing');
+                void auto.offsetWidth; // restart animation
+                auto.classList.add('puffing');
+                clearTimeout(puffTimeout);
+                puffTimeout = setTimeout(() => auto.classList.remove('puffing'), 600);
+            }
+
+            window.addEventListener('scroll', updateAutoPosition, { passive: true });
+            window.addEventListener('resize', updateAutoPosition);
+            updateAutoPosition();
+        })();
+    </script>
+</body>
+</html>
