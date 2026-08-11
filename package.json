@@ -5,11 +5,15 @@
   "main": "server.js",
   "type": "module",
   "scripts": {
+    "build": "npx -y tailwindcss@3 -c tailwind.config.js -i src.css -o tailwind.css --minify",
     "start": "node server.js",
     "dev": "node --watch server.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
     "express": "^4.21.2"
+  },
+  "engines": {
+    "node": "22.x"
   }
 }

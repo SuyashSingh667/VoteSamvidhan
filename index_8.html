@@ -4,98 +4,27 @@
     <meta charset="utf-8"/>
     <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
     <title>HORN OK VOTE - STAMPED ON THE BLOCKCHAIN</title>
-    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Anybody:wght@800;900&amp;family=Space+Mono:wght@400;700&amp;family=Work+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-    <script id="tailwind-config">
+    <link rel="stylesheet" href="tailwind.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
         tailwind.config = {
             darkMode: "class",
             theme: {
                 extend: {
-                    "colors": {
-                        "on-primary": "#ffffff",
-                        "on-secondary": "#ffffff",
-                        "on-primary-fixed": "#2e1500",
-                        "on-primary-container": "#693800",
-                        "tertiary-fixed": "#ffd9e4",
-                        "primary-container": "#ff9933",
-                        "error": "#ba1a1a",
-                        "on-surface-variant": "#554336",
-                        "secondary-container": "#8dfa9e",
-                        "inverse-on-surface": "#ffefd3",
-                        "secondary-fixed-dim": "#71dd85",
-                        "on-tertiary-container": "#88004d",
-                        "on-primary-fixed-variant": "#6d3a00",
-                        "surface-tint": "#8f4e00",
-                        "outline-variant": "#dbc2b0",
-                        "secondary-fixed": "#8dfa9e",
-                        "surface": "#fff8f2",
-                        "on-background": "#251a02",
-                        "on-secondary-container": "#007431",
-                        "background": "#fff8f2",
-                        "surface-variant": "#f6e0b7",
-                        "tertiary-container": "#ff8eba",
-                        "surface-container-high": "#fce6bc",
-                        "on-secondary-fixed": "#002109",
-                        "surface-container-lowest": "#ffffff",
-                        "primary": "#8f4e00",
-                        "on-tertiary-fixed": "#3e0020",
-                        "surface-container-low": "#fff2de",
-                        "surface-container": "#ffecc9",
-                        "tertiary-fixed-dim": "#ffb0cc",
-                        "on-surface": "#251a02",
-                        "secondary": "#006e2e",
-                        "outline": "#887364",
-                        "inverse-primary": "#ffb77a",
-                        "on-secondary-fixed-variant": "#005321",
-                        "on-tertiary": "#ffffff",
-                        "on-tertiary-fixed-variant": "#8d0050",
-                        "on-error": "#ffffff",
-                        "primary-fixed": "#ffdcc2",
-                        "surface-container-highest": "#f6e0b7",
-                        "on-error-container": "#93000a",
-                        "error-container": "#ffdad6",
-                        "tertiary": "#b8006b",
-                        "primary-fixed-dim": "#ffb77a",
-                        "inverse-surface": "#3b2f12",
-                        "surface-dim": "#edd8af",
-                        "surface-bright": "#fff8f2"
+                    colors: {
+                        "on-primary":"#ffffff","on-secondary":"#ffffff","on-primary-fixed":"#2e1500","on-primary-container":"#693800","tertiary-fixed":"#ffd9e4","primary-container":"#ff9933","error":"#ba1a1a","on-surface-variant":"#554336","secondary-container":"#8dfa9e","inverse-on-surface":"#ffefd3","secondary-fixed-dim":"#71dd85","on-tertiary-container":"#88004d","on-primary-fixed-variant":"#6d3a00","surface-tint":"#8f4e00","outline-variant":"#dbc2b0","secondary-fixed":"#8dfa9e","surface":"#fff8f2","on-background":"#251a02","on-secondary-container":"#007431","background":"#fff8f2","surface-variant":"#f6e0b7","tertiary-container":"#ff8eba","surface-container-high":"#fce6bc","on-secondary-fixed":"#002109","surface-container-lowest":"#ffffff","primary":"#8f4e00","on-tertiary-fixed":"#3e0020","surface-container-low":"#fff2de","surface-container":"#ffecc9","tertiary-fixed-dim":"#ffb0cc","on-surface":"#251a02","secondary":"#006e2e","outline":"#887364","inverse-primary":"#ffb77a","on-secondary-fixed-variant":"#005321","on-tertiary":"#ffffff","on-tertiary-fixed-variant":"#8d0050","on-error":"#ffffff","primary-fixed":"#ffdcc2","surface-container-highest":"#f6e0b7","on-error-container":"#93000a","error-container":"#ffdad6","tertiary":"#b8006b","primary-fixed-dim":"#ffb77a","inverse-surface":"#3b2f12","surface-dim":"#edd8af","surface-bright":"#fff8f2"
                     },
-                    "borderRadius": {
-                        "DEFAULT": "0.25rem",
-                        "lg": "0.5rem",
-                        "xl": "0.75rem",
-                        "full": "9999px"
-                    },
-                    "spacing": {
-                        "margin-desktop": "48px",
-                        "unit": "4px",
-                        "stack-overlap": "-12px",
-                        "margin-mobile": "16px",
-                        "gutter": "24px"
-                    },
-                    "fontFamily": {
-                        "label-caps": ["Space Mono"],
-                        "body-md": ["Work Sans"],
-                        "body-lg": ["Work Sans"],
-                        "headline-lg-mobile": ["Anybody"],
-                        "headline-md": ["Anybody"],
-                        "display-stencil": ["Anybody"],
-                        "headline-lg": ["Anybody"]
-                    },
-                    "fontSize": {
-                        "label-caps": ["12px", {"lineHeight": "1.2", "fontWeight": "700"}],
-                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
-                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "500"}],
-                        "headline-lg-mobile": ["32px", {"lineHeight": "1.1", "fontWeight": "900"}],
-                        "headline-md": ["32px", {"lineHeight": "1.2", "fontWeight": "800"}],
-                        "display-stencil": ["64px", {"lineHeight": "1.0", "letterSpacing": "0.05em", "fontWeight": "900"}],
-                        "headline-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "900"}]
-                    }
-                },
-            },
+                    spacing: {"margin-desktop":"48px","unit":"4px","stack-overlap":"-12px","margin-mobile":"16px","gutter":"24px"},
+                    fontFamily: {"label-caps":["Space Mono","monospace"],"body-md":["Work Sans","sans-serif"],"body-lg":["Work Sans","sans-serif"],"headline-lg-mobile":["Anybody","sans-serif"],"headline-md":["Anybody","sans-serif"],"display-stencil":["Anybody","sans-serif"],"headline-lg":["Anybody","sans-serif"]}
+                }
+            }
         }
     </script>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗳️</text></svg>">
+
+    <link href="https://fonts.googleapis.com/css2?family=Anybody:wght@800;900&amp;family=Space+Mono:wght@400;700&amp;family=Work+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+
     <style>
         .halftone-overlay {
             background-image: radial-gradient(circle, #000000 1px, transparent 1px);
@@ -134,15 +63,7 @@
         }
 
         .spray-drip::after {
-            content: '';
-            position: absolute;
-            bottom: -20px;
-            left: 20%;
-            width: 4px;
-            height: 40px;
-            background: currentColor;
-            border-radius: 0 0 100px 100px;
-            filter: blur(1px);
+            display: none;
         }
 
         /* 3D Lanyard CSS Card Styles */
@@ -256,7 +177,27 @@
         }
     </style>
 </head>
-<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container">
+    <!-- Fixed Top Navigation Bar (Fixed Viewport Top) -->
+    <header style="position: fixed; top: 0; left: 0; right: 0; width: 100%; z-index: 999999; background-color: #fff8f2; border-bottom: 3px solid #251a02; padding: 0.65rem 2rem; box-shadow: 0px 3px 0px 0px #8f4e00; display: flex; align-items: center; justify-content: space-between;" class="w-full">
+        <!-- Logo -->
+        <div class="flex items-center gap-3" style="display: flex; align-items: center; gap: 0.75rem;">
+            <span class="text-2xl md:text-3xl font-display-stencil uppercase tracking-tighter cursor-pointer" style="font-family: 'Anybody', sans-serif; font-weight: 900; color: #8f4e00; letter-spacing: -0.04em;" onclick="switchTab('proposals')">VOTESAMVIDHAN</span>
+            <span class="bg-tertiary text-on-tertiary text-[10px] font-label-caps font-bold px-2 py-0.5 border border-on-surface uppercase" style="font-family: 'Space Mono', monospace; background-color: #b8006b; color: #ffffff; border: 1px solid #251a02; font-size: 10px;">2.0 LIVE</span>
+        </div>
+        <!-- Main Nav Links -->
+        <div class="flex gap-8 items-center flex-wrap" style="display: flex; gap: 2rem; align-items: center;">
+            <a id="nav-proposals" class="nav-link font-bold font-label-caps text-primary border-b-2 border-primary pb-0.5 cursor-pointer" style="font-family: 'Space Mono', monospace; font-size: 14px; color: #8f4e00; border-bottom: 2px solid #8f4e00; text-decoration: none;" href="javascript:void(0)" onclick="switchTab('proposals')">Proposals</a>
+            <a id="nav-ledger" class="nav-link font-bold font-label-caps text-on-surface-variant hover:text-primary transition-colors cursor-pointer" style="font-family: 'Space Mono', monospace; font-size: 14px; color: #554336; text-decoration: none;" href="javascript:void(0)" onclick="switchTab('ledger')">The Ledger</a>
+            <a id="nav-archives" class="nav-link font-bold font-label-caps text-on-surface-variant hover:text-primary transition-colors cursor-pointer" style="font-family: 'Space Mono', monospace; font-size: 14px; color: #554336; text-decoration: none;" href="javascript:void(0)" onclick="switchTab('archives')">Archives</a>
+            <a id="nav-community" class="nav-link font-bold font-label-caps text-on-surface-variant hover:text-primary transition-colors cursor-pointer" style="font-family: 'Space Mono', monospace; font-size: 14px; color: #554336; text-decoration: none;" href="javascript:void(0)" onclick="switchTab('community')">Community</a>
+        </div>
+        <!-- Right Action Button: CONNECT WALLET -->
+        <button id="auth-btn" class="bg-primary text-on-primary font-label-caps text-xs uppercase px-4 py-2 border-2 border-on-surface block-shadow-on-surface font-bold hover:bg-primary-container transition-all cursor-pointer" style="font-family: 'Space Mono', monospace; background-color: #8f4e00; color: #ffffff; border: 2px solid #251a02; box-shadow: 2px 2px 0px 0px #251a02; font-weight: 700; font-size: 12px; cursor: pointer;" onclick="openAuthModal()">
+            CONNECT WALLET
+        </button>
+    </header>
+
     <!-- SVG Noise Filter -->
     <svg class="hidden">
         <filter id="noiseFilter">
@@ -266,33 +207,8 @@
     <!-- Global Grain Overlay -->
     <div class="fixed inset-0 opacity-[0.03] pointer-events-none texture-grain z-50"></div>
 
-    <!-- Top Navigation -->
-    <nav class="sticky top-0 z-40 bg-background/80 backdrop-blur-sm border-b-4 border-on-surface px-margin-desktop py-4 flex justify-between items-center w-full shadow-[4px_4px_0px_0px_rgba(143,78,0,1)]">
-        <div class="flex items-center gap-4">
-            <span class="text-headline-md font-display-stencil uppercase tracking-tighter text-primary cursor-pointer" onclick="switchTab('proposals')">VoteSamvidhan</span>
-
-
-            </span>
-        </div>
-        <!-- Desktop Tabs -->
-        <div class="hidden md:flex gap-8 items-center">
-            <a id="nav-proposals" class="font-medium font-label-caps hover:text-primary transition-colors text-primary border-b-2 border-primary pb-1" href="javascript:void(0)" onclick="switchTab('proposals')">Proposals</a>
-            <a id="nav-ledger" class="text-on-surface-variant font-medium font-label-caps hover:text-primary transition-colors" href="javascript:void(0)" onclick="switchTab('ledger')">The Ledger</a>
-            <a id="nav-archives" class="text-on-surface-variant font-medium font-label-caps hover:text-primary transition-colors" href="javascript:void(0)" onclick="switchTab('archives')">Archives</a>
-            <a id="nav-community" class="text-on-surface-variant font-medium font-label-caps hover:text-primary transition-colors" href="javascript:void(0)" onclick="switchTab('community')">Community</a>
-        </div>
-        <div class="flex items-center gap-gutter">
-            <div id="auth-nav-container" class="flex items-center gap-3">
-                <button id="auth-btn" class="bg-primary text-on-primary font-label-caps uppercase px-6 py-2 border-2 border-on-surface block-shadow-on-surface active:translate-y-0.5 active:shadow-none transition-all" onclick="openAuthModal()">
-                    Connect Wallet
-                </button>
-            </div>
-            <span class="material-symbols-outlined text-primary cursor-pointer md:hidden" onclick="toggleMobileMenu()">menu</span>
-        </div>
-    </nav>
-
     <!-- Mobile Navigation Drawer Overlay -->
-    <div id="mobile-menu" class="fixed inset-0 bg-on-surface/80 backdrop-blur-sm z-50 hidden transition-all flex justify-end">
+    <div id="mobile-menu" class="fixed inset-0 bg-on-surface/80 backdrop-blur-sm z-[150] hidden transition-all flex justify-end">
         <div class="w-64 bg-surface border-l-4 border-on-surface h-full p-6 flex flex-col space-y-6 block-shadow-on-surface">
             <div class="flex justify-between items-center border-b-2 border-on-surface pb-3">
                 <span class="font-display-stencil text-primary text-lg">MENU</span>
@@ -308,24 +224,29 @@
     </div>
 
     <!-- Main Content Panels -->
-    <main class="relative min-h-screen">
+    <main class="relative min-h-screen pt-[65px]">
         
         <!-- PROPOSALS TAB (Default Dashboard) -->
         <div id="tab-proposals" class="tab-panel">
             <!-- Hero Section -->
-            <section class="relative pt-16 pb-24 px-margin-desktop overflow-hidden border-b-4 border-on-surface bg-surface-variant/20">
+            <section class="relative pt-10 pb-20 md:pt-14 px-margin-desktop border-b-4 border-on-surface bg-surface-variant/20 overflow-hidden">
                 <div class="absolute inset-0 halftone-overlay"></div>
                 <div class="relative z-10 max-w-7xl mx-auto flex flex-col items-center text-center">
-                    <div class="relative mb-14">
-                        <h1 class="font-display-stencil text-primary text-[100px] md:text-[180px] leading-none uppercase select-none tracking-tight">
+
+                    <div class="relative mb-2 mt-1">
+                        <h1 class="font-display-stencil text-primary text-[84px] md:text-[150px] leading-none uppercase select-none tracking-tight">
                             VOTE <span class="relative inline-block spray-drip">NOW</span>
                         </h1>
-                        <div class="absolute -top-12 -right-8 rotate-12 bg-tertiary text-on-tertiary px-6 py-2 border-4 border-on-surface block-shadow-on-surface font-label-caps text-headline-md">
+                        <div class="absolute -top-6 -right-4 md:-top-8 md:-right-6 rotate-12 bg-tertiary text-on-tertiary px-6 py-2 border-4 border-on-surface block-shadow-on-surface font-label-caps text-headline-md z-20">
                             LIVE!
                         </div>
                     </div>
-                    <!-- Central Mural Frame (bigger, stacked 3D depth, tilts on mouse move) -->
-                    <div id="mural-tilt-wrapper" class="perspective-container w-full max-w-6xl relative pb-6 pr-6">
+
+                    <!-- Single Solid Vertical Accent Line -->
+                    <div class="w-1 h-4 bg-primary border-r-2 border-on-surface mb-2"></div>
+
+                    <!-- Central Mural Frame (stacked 3D depth, matches reference screenshot) -->
+                    <div id="mural-tilt-wrapper" class="perspective-container w-full max-w-5xl relative pb-6 pr-6">
                         <!-- Stacked depth layers behind the mural for a thick, extruded look -->
                         <div class="absolute inset-0 translate-x-6 translate-y-6 bg-on-surface border-[8px] border-on-surface"></div>
                         <div class="absolute inset-0 translate-x-3 translate-y-3 bg-primary border-[8px] border-on-surface"></div>
@@ -1193,7 +1114,7 @@
             'VS': { id: 'VS', name: 'Vidhan Sabha Election', symbol: 'VS', party: 'STATE LEGISLATIVE ASSEMBLY', color: '#7f8c8d' }
         };
 
-        const API_BASE = window.location.port === '3000' ? '' : 'http://localhost:3000';
+        const API_BASE = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') && window.location.port !== '3000' ? 'http://localhost:3000' : '';
 
         // ── BLOCKCHAIN ENGINE & LOCAL STATE ────────────────────────
         let activeTab = 'proposals';
@@ -1251,6 +1172,12 @@
                 console.error("Failed to load blockchain from server:", err);
             }
         }
+
+        // Reset scroll position on page load
+        if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+        }
+        window.scrollTo(0, 0);
 
         // ── NAVIGATION CONTROLLER ──────────────────────────────────
         function switchTab(tabId) {
